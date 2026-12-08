@@ -53,9 +53,9 @@ export const orderSchema = z.object({
   ...addonSchema,
 });
 
-// Konser Majapahit dan Musical Journey: cukup kelas tiket dan nama pemegang tiket.
+// Konser Majapahit, Musical Journey, dan Negoro Aone: cukup kelas tiket dan nama pemegang tiket.
 export const tiketSchema = z.object({
-  event: z.enum(["konser", "mj"]),
+  event: z.enum(["konser", "mj", "negoro"]),
   buyer: z.object({ name, phone, email }),
   tickets: z.array(z.object({ category: z.string().min(1).max(40), name })).min(1, "Pilih minimal satu tiket").max(20, "Maksimal 20 tiket per pesanan"),
   ...addonSchema,

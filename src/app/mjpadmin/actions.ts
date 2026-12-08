@@ -94,7 +94,13 @@ export async function saveSettingsAction(form: FormData) {
   const tiket = (prefix: string, awal: string) => unik(rows(form, prefix, ["Nama", "Id", "Harga", "Kuota", "Ket"]).filter((r) => r.Nama)
     .map((r) => ({ id: r.Id || `${awal}-${slug(r.Nama)}`, nama: r.Nama.slice(0, 40), harga: angka(r.Harga), kuota: angka(r.Kuota), ket: r.Ket.slice(0, 200) })));
   const teks = (k: string, max = 120) => String(form.get(k) ?? "").trim().slice(0, max);
+  // Negoro Aone: zona stiker (id lama dipertahankan supaya rekap lucky draw tetap terhubung) dan daftar gate.
+  const zona = unik(rows(form, "zn", ["Nama", "Id"]).filter((r) => r.Nama).map((r) => ({ id: r.Id || slug(r.Nama), nama: r.Nama.slice(0, 40) }))).slice(0, 5);
+  const gates = [...new Set(String(form.get("gateNegoro") ?? "").split(/\r?\n/).map((g) => g.trim().slice(0, 40)).filter(Boolean))].slice(0, 20);
   await saveSettings({
+    tiketNegoro: JSON.stringify(tiket("tn", "negoro")), checkInNegoro: teks("checkInNegoro"), tanggalNegoro: teks("tanggalNegoro"),
+    presaleNegoro: form.get("presaleNegoro") ? "1" : "0", diskonNegoro: String(Math.min(90, angka(teks("diskonNegoro")))),
+    zonaNegoro: JSON.stringify(zona), gateNegoro: JSON.stringify(gates),
     kategori: JSON.stringify(kategori), kamar: JSON.stringify(kamar), merch: JSON.stringify(merch),
     tiketKonser: JSON.stringify(tiket("tk", "konser")), tiketMj: JSON.stringify(tiket("tm", "mj")),
     checkInKonser: teks("checkInKonser"), checkInMj: teks("checkInMj"),

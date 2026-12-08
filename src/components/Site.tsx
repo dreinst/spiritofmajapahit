@@ -8,7 +8,8 @@ import { EMAIL, mailLink, waLink } from "@/lib/kontak";
 import { siteBase, SITES, type SiteKey } from "@/lib/sites";
 
 // Menu tiap situs acara. Tautan relatif karena tiap situs punya domain sendiri dengan "/" sebagai berandanya.
-const MENU: Record<Exclude<SiteKey, "payung">, { links: [string, string][]; cta: [string, string]; baris: [string, string] }> = {
+// Negoro Aone punya kerangka sendiri (components/negoro/NegoroShell.tsx) dan tidak masuk menu silang di sini.
+const MENU: Record<Exclude<SiteKey, "payung" | "negoro">, { links: [string, string][]; cta: [string, string]; baris: [string, string] }> = {
   trail: { links: [["/#kategori", "Kategori"], ["/#lintasan", "Lintasan"], ["/#medali", "Medali"], ["/#addon", "Add on"], ["/#jadwal", "Jadwal"]], cta: ["/daftar", "Daftar sekarang"], baris: ["Majapahit", "Trail Run"] },
   konser: { links: [["/#tentang", "Tentang"], ["/#agenda", "Agenda"], ["/#tiket", "Tiket"], ["/#venue", "Venue"], ["/#faq", "Tanya jawab"]], cta: ["/beli", "Beli tiket"], baris: ["Konser", "Majapahit"] },
   mj: { links: [["/#tentang", "Tentang"], ["/#perjalanan", "Perjalanan"], ["/#tiket", "Tiket"], ["/#venue", "Venue"], ["/#faq", "Tanya jawab"]], cta: ["/beli", "Beli tiket"], baris: ["Musical", "Journey"] },

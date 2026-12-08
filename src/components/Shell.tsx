@@ -1,7 +1,10 @@
 import { Footer, Nav, WaFloat, type EventSite } from "@/components/Site";
+import NegoroShell from "@/components/negoro/NegoroShell";
 
 // Kerangka halaman publik: navbar, isi, footer, dan tombol WhatsApp melayang.
-export default function Shell({ children, cta = true, wa = true, over = false, site = "trail" }: { children: React.ReactNode; cta?: boolean; wa?: boolean; over?: boolean; site?: EventSite }) {
+// Negoro Aone memakai kerangka bermerek A-One Trawas sendiri (gaya KV), bukan kerangka The Spirit of Majapahit.
+export default function Shell({ children, cta = true, wa = true, over = false, site = "trail" }: { children: React.ReactNode; cta?: boolean; wa?: boolean; over?: boolean; site?: EventSite | "negoro" }) {
+  if (site === "negoro") return <NegoroShell cta={cta} wa={wa}>{children}</NegoroShell>;
   return (
     <div className={`lux s-${site}`}>
       {/* Halaman statis dirender saat build, saat QRIS_STATIC_PAYLOAD belum ada, jadi cukup baca PAYMENT_MODE. */}

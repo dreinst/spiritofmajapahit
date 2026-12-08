@@ -1,4 +1,5 @@
 import { requireAdmin, SUPER } from "@/lib/admin-auth";
+import { MIN_ZONA } from "@/lib/negoro";
 import { getSettings } from "@/lib/settings";
 import { saveSettingsAction } from "../../actions";
 
@@ -55,6 +56,28 @@ export default async function Pengaturan({ searchParams }: { searchParams: Promi
 
         {kelas("Kelas tiket Konser Majapahit", "tk", s.tiketKonser)}
         {kelas("Kelas tiket Musical Journey", "tm", s.tiketMj)}
+
+        <div className="card" style={{ padding: 28 }} id="negoro">
+          <h3 style={{ fontSize: 22 }}>Negoro Aone</h3>
+          <p className="muted small" style={{ marginTop: 4 }}>Tanggal, presale, zona stiker lucky draw, dan gate. Harga di kelas tiket adalah harga normal (on the spot); selama presale aktif, harga yang dibayar online dipotong diskon.</p>
+          <div className="grid2" style={{ gap: 12, marginTop: 12 }}>
+            {f("Tanggal acara (tampil di situs dan e-ticket)", <input name="tanggalNegoro" className="input" defaultValue={s.tanggalNegoro} maxLength={120} />)}
+            {f("Check in kamar Negoro Aone", <input name="checkInNegoro" className="input" defaultValue={s.checkInNegoro} maxLength={60} />)}
+          </div>
+          <div className="grid2" style={{ gap: 12, marginTop: 12, alignItems: "end" }}>
+            <label className="row" style={{ fontWeight: 600, minHeight: 50 }}><input type="checkbox" name="presaleNegoro" defaultChecked={s.presaleNegoro} style={{ width: 20, height: 20, accentColor: "var(--bata)" }} />Presale aktif</label>
+            {f("Diskon presale (%)", <input name="diskonNegoro" className="input" defaultValue={s.diskonNegoro} inputMode="numeric" />)}
+          </div>
+          <p className="eb" style={{ marginTop: 20 }}>Zona stiker (lucky draw minimal {MIN_ZONA} zona berbeda)</p>
+          <div className="grid3" style={{ gap: 12, marginTop: 8 }}>
+            {Array.from({ length: 5 }, (_, i) => s.zonaNegoro[i] ?? { id: "", nama: "" }).map((z, i) => (
+              <div key={i}><input type="hidden" name="znId" value={z.id} />{f(`Zona ${i + 1}`, <input name="znNama" className="input" defaultValue={z.nama} maxLength={40} />)}</div>
+            ))}
+          </div>
+          {s.zonaNegoro.length < MIN_ZONA && <p className="err" style={{ marginTop: 10 }}>Zona kurang dari {MIN_ZONA}, tidak ada pengunjung yang bisa ikut lucky draw.</p>}
+          <div style={{ marginTop: 16 }}>{f("Gate masuk (satu per baris)", <textarea name="gateNegoro" className="input" defaultValue={s.gateNegoro.join("\n")} rows={3} style={{ height: "auto", paddingTop: 12 }} />)}</div>
+        </div>
+        {kelas("Kelas tiket Negoro Aone (harga normal)", "tn", s.tiketNegoro)}
 
         <div className="card" style={{ padding: 28 }}>
           <h3 style={{ fontSize: 22 }}>Kamar Aone Trawas</h3>

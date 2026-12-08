@@ -72,6 +72,7 @@ model Participant {
   startAt        DateTime?
   finishAt       DateTime?
   createdAt      DateTime     @default(now())
+  wristband      Wristband? // gelang Negoro Aone (tiket yang sudah ditukar)
 
   @@index([registrationId])
   @@index([category])
@@ -116,5 +117,80 @@ model AdminLog {
   ip        String?
   createdAt DateTime @default(now())
 
+  @@index([createdAt])
+}
+
+// ===== Negoro Aone: gelang ber-QR pra-cetak, gate, lucky draw. Hanya tabel baru dan relasi balik,
+// jadi `prisma db push` di produksi tidak menyentuh data lama.
+
+// Stok gelang. QR sudah tercetak sebelum acara; sistem hanya menghubungkan QR ke satu tiket.
+// participantId unik: satu tiket satu gelang dan satu gelang satu tiket dijaga database.
+model Wristband {
+  id            String       @id @default(cuid())
+  qr            String       @unique
+  status        String       @default("AVAILABLE") // AVAILABLE | ASSIGNED | VOID
+  participantId String?      @unique
+  participant   Participant? @relation(fields: [participantId], references: [id], onDelete: Restrict)
+  assignedAt    DateTime?
+  assignedBy    String?
+  voidReason    String?
+  voidedAt      DateTime?
+  voidedBy      String?
+  createdAt     DateTime     @default(now())
+  checkin       Checkin?
+  lucky         LuckyEntry?
+
+  @@index([status])
+}
+
+// Masuk lewat gate. wristbandId unik: satu gelang hanya sekali check-in.
+model Checkin {
+  id          String    @id @default(cuid())
+  wristbandId String    @unique
+  wristband   Wristband @relation(fields: [wristbandId], references: [id], onDelete: Restrict)
+  gate        String
+  operator    String
+  createdAt   DateTime  @default(now())
+}
+
+// Peserta lucky draw. wristbandId unik: satu gelang hanya sekali registrasi.
+model LuckyEntry {
+  id           String     @id @default(cuid())
+  wristbandId  String     @unique
+  wristband    Wristband  @relation(fields: [wristbandId], references: [id], onDelete: Restrict)
+  zones        String[] // id zona yang stikernya ada di gelang (dicentang petugas)
+  stickerCount Int
+  operator     String
+  status       String     @default("REGISTERED") // REGISTERED | WINNER
+  createdAt    DateTime   @default(now())
+  draw         LuckyDraw?
+
+  @@index([status])
+}
+
+// Histori undian. entryId unik: satu peserta tidak bisa menang dua kali.
+model LuckyDraw {
+  id        String     @id @default(cuid())
+  entryId   String     @unique
+  entry     LuckyEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  prize     String?
+  operator  String
+  createdAt DateTime   @default(now())
+}
+
+// Jejak semua proses dan penolakan (waktu + operator). Tanpa relasi supaya QR tak dikenal tetap tercatat.
+model ActivityLog {
+  id            String   @id @default(cuid())
+  type          String // REDEEM, REDEEM_REJECT, CHECKIN, CHECKIN_DUPLICATE, CHECKIN_INVALID, LUCKY_REGISTER, LUCKY_REJECT, DRAW_WIN, WRISTBAND_IMPORT, WRISTBAND_VOID
+  wristbandId   String?
+  participantId String?
+  qr            String? // nilai yang di-scan, termasuk yang tidak dikenal
+  operator      String
+  station       String? // nama gate atau meja
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  @@index([wristbandId])
+  @@index([participantId])
   @@index([createdAt])
 }
