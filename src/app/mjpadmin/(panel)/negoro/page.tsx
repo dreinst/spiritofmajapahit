@@ -52,7 +52,7 @@ export default async function DashboardNegoro({ searchParams }: { searchParams: 
       </div>
       <div className="kpi">
         <div><span>Total registrasi</span><b>{regs.length}</b><small>{lunas.length} pesanan lunas</small></div>
-        <div><span>Pembayaran lunas</span><b style={{ fontSize: "clamp(26px,2.6vw,40px)", paddingTop: 10 }}>{rupiah(lunas.reduce((a, r) => a + r.total, 0))}</b><small>{regs.filter((r) => ["PENDING", "VERIFY"].includes(r.status)).length} pesanan menunggu</small></div>
+        <div><span>Pembayaran lunas</span><b style={{ fontSize: "clamp(22px,2.2vw,40px)", paddingTop: 10, whiteSpace: "nowrap" }}>{rupiah(lunas.reduce((a, r) => a + r.total, 0))}</b><small>{regs.filter((r) => ["PENDING", "VERIFY"].includes(r.status)).length} pesanan menunggu</small></div>
         <div><span>Total tiket</span><b>{tiket}</b><small>{tiketLunas} lunas · {ditukar} sudah ditukar</small></div>
         <div><span>Check-in</span><b>{checkin}</b><small>dari {ditukar} gelang ditukar</small></div>
       </div>
@@ -83,7 +83,7 @@ export default async function DashboardNegoro({ searchParams }: { searchParams: 
       <div className="card" style={{ marginTop: 20 }}>
         <div className="between" style={{ alignItems: "center" }}>
           <h3 style={{ fontSize: 22 }}>Pengunjung</h3>
-          <form className="row" style={{ gap: 8 }}><input name="q" defaultValue={q} className="input" placeholder="Nama, WhatsApp, kode registrasi, kode tiket, QR gelang" style={{ width: "min(420px, 100%)" }} /><button className="btn w">Cari</button></form>
+          <form className="row" style={{ gap: 8, flexWrap: "nowrap", flex: "0 1 520px", minWidth: 0 }}><input name="q" defaultValue={q} className="input" placeholder="Nama, WhatsApp, kode registrasi, kode tiket, QR gelang" style={{ flex: 1, minWidth: 0 }} /><button className="btn w">Cari</button></form>
         </div>
         <div className="tablewrap"><table style={{ marginTop: 12 }}>
           <thead><tr><th>Tiket</th><th>Nama</th><th>Pesanan</th><th>Bayar</th><th>Gelang</th><th>Check-in</th><th>Lucky draw</th><th></th></tr></thead>

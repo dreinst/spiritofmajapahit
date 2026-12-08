@@ -306,7 +306,7 @@ body:has(.scan.st){background:var(--malam)}
   .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   .side .brand,.side .who{display:none}
   .amain{padding:20px 16px 50px}
-  .kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi div{border-right:0;border-bottom:1px solid var(--line)}
+  .kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi div{border-right:0;border-bottom:1px solid var(--line)}.kpi div:nth-last-child(-n+2){border-bottom:0}
   .search{width:100%}
   .errpage{grid-template-columns:minmax(0,1fr)}
 }

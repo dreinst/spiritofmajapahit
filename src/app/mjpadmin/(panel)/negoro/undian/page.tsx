@@ -41,7 +41,7 @@ export default async function Undian({ searchParams }: { searchParams: Promise<{
       <div className="card" style={{ marginTop: 20 }}>
         <div className="between" style={{ alignItems: "center" }}>
           <h3 style={{ fontSize: 22 }}>Peserta</h3>
-          <form className="row" style={{ gap: 8 }}><input name="q" defaultValue={q} className="input" placeholder="Nama, kode tiket, atau QR gelang" style={{ width: "min(340px, 100%)" }} /><button className="btn w">Cari</button></form>
+          <form className="row" style={{ gap: 8, flexWrap: "nowrap", flex: "0 1 440px", minWidth: 0 }}><input name="q" defaultValue={q} className="input" placeholder="Nama, kode tiket, atau QR gelang" style={{ flex: 1, minWidth: 0 }} /><button className="btn w">Cari</button></form>
         </div>
         <div className="tablewrap"><table style={{ marginTop: 12 }}>
           <thead><tr><th>Nama</th><th>QR gelang</th><th>Zona</th><th>Daftar</th><th>Status</th></tr></thead>
