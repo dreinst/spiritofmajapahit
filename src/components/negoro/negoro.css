@@ -207,3 +207,71 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
 .ng-nw{white-space:nowrap}
 /* Halaman selain landing (beli, bayar, e-ticket, cek tiket) berisi paragraf langsung di atas latar, jadi polanya ditipiskan supaya teks tetap terbaca. */
 .lux.ng:not(:has(.ng-hero)){background-image:url("/negoro/img/bunga-pola-tipis.png")}
+
+/* ===== Perapian tampilan (audit 8 Des 2026): semua aturan di bawah hanya berlaku di situs Negoro ===== */
+/* Judul dan teks pendek tidak menyisakan satu kata di baris akhir. */
+.lux.ng p,.lux.ng li{text-wrap:pretty}
+.lux.ng h1,.lux.ng h2,.lux.ng h3,.lux.ng .ng-caps,.lux.ng .ng-tag,.lux.ng .ng-fakta b,.lux.ng .eb{text-wrap:balance}
+/* Kata "e-ticket" di judul Cek tiket tidak terbelah di tanda hubung. */
+.lux.ng h1.rel .it{white-space:nowrap}
+/* Tautan menu atas cukup tinggi untuk diklik. */
+.ng-nav nav a,.ng-cek{padding:13px 2px}
+.ng-logo{min-height:44px}
+/* Label pita harga rata tengah walau terlipat dua baris. */
+.ng-presale span{justify-content:center;text-align:center}
+/* Tanya jawab: padding hanya di ringkasan dan jawaban, tidak dobel dengan kartu. */
+.lux.ng .faq{padding:0}
+/* Langkah formulir: semua garis setebal sama supaya label 1 dan 2 sejajar. */
+.lux.ng .stepper i{height:3px;background:var(--line)}
+.lux.ng .stepper .d i{background:var(--ng-un)}.lux.ng .stepper .o i{background:var(--ng-or)}
+/* Label total sejajar garis dasar dengan angka besar di sebelahnya. */
+.lux.ng .sum.total{align-items:baseline}
+/* "Maturnuwun" tetap muat di 360 px sesudah jarak samping bagian ditambah. */
+.ng-akhir h2{font-size:clamp(32px,10vw,140px)}
+/* Lingkaran Bonanova Band tidak menempel ke tepi pil di layar sempit. */
+.ng-bulat{max-width:min(320px,calc(100% - 36px))}
+/* Harga tiket tidak terbelah antara "Rp" dan angkanya di kartu empat kolom. */
+.ng-tiket .harga b{white-space:nowrap}
+@media (min-width:1101px){.ng-tiket .harga b{font-size:clamp(22px,1.8vw,26px)}}
+/* Tanggal di kartu jadwal tetap satu baris. */
+.ng-hari h3{white-space:nowrap;font-size:clamp(19px,1.8vw,22px)}
+/* Judul halaman beli, bayar, dan e-ticket tidak meluap di layar 360 px. */
+.lux.ng .pagehead h1{font-size:clamp(40px,6.4vw,92px)}
+/* Tombol tambah dan kurangi tiket cukup besar untuk jari. */
+.lux.ng .qty button{width:44px;height:44px}
+/* "Meet the Stars" muat satu baris di samping lingkaran. */
+.ng-bintang h2{font-size:clamp(40px,4.2vw,64px)}
+/* Nomor WhatsApp di footer tidak terbelah. */
+.ng-ic{white-space:nowrap}
+@media (min-width:521px) and (max-width:1100px){
+  /* Kartu alur kelima tidak menyendiri di grid dua kolom. */
+  .ng-alur li:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (min-width:761px) and (max-width:1100px){
+  /* Footer tablet: identitas selebar penuh, dua kolom tautan di bawahnya. */
+  .ng-foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ng-foot-in>div:first-child{grid-column:1/-1}
+}
+@media (max-width:1100px){
+  /* Target sentuh minimal 44 px di HP dan tablet. */
+  .lux.ng .btn.sm{height:44px}
+  .ng-foot-in>div:not(:first-child) a{display:flex;align-items:center;min-height:44px;padding:0}
+}
+@media (max-width:900px){
+  /* Tiga kartu jadwal terlalu sempit di tablet, jadi ditumpuk. */
+  .ng-hari{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  /* Bingkai kuning pil tidak menempel ke tepi layar. */
+  .ng-sec{padding-left:28px;padding-right:28px}
+  .lux.ng .faq summary{padding:18px 20px}.lux.ng .faq p{padding:0 20px 20px}
+  /* Ruang di bawah footer supaya tombol WhatsApp mengambang tidak menutup tautan terakhir. */
+  .ng-foot{padding-bottom:84px}
+  /* Di e-ticket, tombol WhatsApp mengambang menutup tepi QR. Kontak panitia tetap ada di footer. */
+  .lux.ng:has(.ticket) .ng-wa{display:none}
+}
+@media (max-width:520px){
+  /* Tombol berteks panjang boleh terlipat, tidak meluap keluar tombol. */
+  .lux.ng .btn{white-space:normal;height:auto;min-height:48px;padding-top:8px;padding-bottom:8px;text-align:center;line-height:1.25;letter-spacing:.05em}
+  .lux.ng .btn.lg{min-height:56px}.lux.ng .btn.sm{min-height:44px;padding-left:16px;padding-right:16px}
+}
