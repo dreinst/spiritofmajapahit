@@ -47,7 +47,7 @@ export default async function NegoroAone() {
       <section className="ng-hero">
         <div className="ng-hero-in">
           <div className="ng-pil">
-            <img src="/negoro/img/logo-aone-trawas.png" alt="A-One Trawas" className="ng-hero-logo" width={120} height={90} />
+            <img src="/negoro/img/aone-trawas-putih.svg" alt="A-One Trawas" className="ng-hero-logo" width={200} height={149} />
             <h1 style={{ margin: 0 }}><img src="/negoro/img/judul.png" alt="Negoro A One" className="ng-judul" width={1600} height={411} /></h1>
             <img src="/negoro/img/lencana.png" alt="" width={56} height={56} style={{ margin: "clamp(8px,1.4vw,16px) auto 0", width: "clamp(40px,4vw,56px)", height: "auto" }} />
             <p className="ng-tag">Dolan, Mangan, Nginep,<br />Seneng Bareng</p>

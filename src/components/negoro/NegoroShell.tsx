@@ -14,7 +14,8 @@ export default async function NegoroShell({ children, cta = true, wa = true }: {
     <div className="lux ng">
       {uji && <div className="ng-uji">Mode uji: harga dan kuota tiket masih contoh. Pembayaran masih simulasi.</div>}
       <header className="ng-nav">
-        <Link href="/" className="ng-logo" aria-label="Beranda Negoro Aone"><img src="/negoro/img/logo-aone-trawas.png" alt="A-One Trawas" width={66} height={49} /><span>Negoro<br />A-One</span></Link>
+        {/* Lockup: logo A-One Trawas | garis tipis | Negoro A-One, dibaca "acara Negoro oleh A-One Trawas". */}
+        <Link href="/" className="ng-logo" aria-label="Beranda Negoro A-One oleh A-One Trawas"><img src="/negoro/img/aone-trawas.svg" alt="" width={200} height={149} /><i className="ng-logo-garis" aria-hidden="true" /><span>Negoro<br />A-One</span></Link>
         <nav aria-label="Menu utama"><Link href="/#konsep">Konsep</Link><Link href="/#jadwal">Jadwal</Link><Link href="/#distrik">Distrik</Link><Link href="/#tiket">Tiket</Link><Link href="/#gelang">Gelang</Link></nav>
         <div className="ng-nav-r"><Link href="/cek-tiket" className="ng-cek">Cek tiket</Link>{cta && <Link href="/beli" className="btn r sm">Beli tiket</Link>}</div>
       </header>
@@ -22,7 +23,7 @@ export default async function NegoroShell({ children, cta = true, wa = true }: {
       <footer className="ng-foot">
         <div className="ng-foot-in">
           <div>
-            <img src="/negoro/img/logo-aone-trawas.png" alt="A-One Trawas" width={99} height={74} />
+            <img src="/negoro/img/aone-trawas-putih.svg" alt="A-One Trawas" className="ng-foot-logo" width={200} height={149} />
             <p className="ng-script" style={{ marginTop: 14 }}>Dolan ing NEGoro <span className="ng-nw">A-ONE</span></p>
             <p className="ng-caps" style={{ marginTop: 8 }}>Dolan, Mangan, Nginep, Seneng Bareng</p>
             <p style={{ marginTop: 10 }}>{s.tanggalNegoro}. Puncak perayaan 31 Desember 2026 di A-One Trawas, Mojokerto, Jawa Timur.</p>

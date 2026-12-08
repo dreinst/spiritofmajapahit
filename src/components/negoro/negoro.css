@@ -60,8 +60,10 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
 /* header */
 .ng-uji{background:var(--ng-un);color:#fff;font-size:12px;text-align:center;padding:7px 14px;font-weight:600}
 .ng-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px clamp(16px,4vw,48px);background:rgba(249,250,252,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ng-hitam)}
-.ng-logo{display:flex;align-items:center;gap:10px}
-.ng-logo img{width:58px;height:auto}
+/* Lockup navbar: logo A-One Trawas, garis tinta tipis setinggi kira-kira 60% logo, lalu tulisan Negoro A-One. */
+.lux.ng .ng-logo{display:flex;align-items:center;gap:12px;flex:none}
+.lux.ng .ng-logo img{height:52px;width:auto;flex:none}
+.lux.ng .ng-logo-garis{display:block;flex:none;width:2px;height:31px;border-radius:2px;background:var(--ng-hitam)}
 .ng-logo span{font-family:"NG Script",cursive;font-size:20px;line-height:.95;color:var(--ng-or)}
 .ng-nav nav{display:flex;gap:clamp(12px,2vw,26px)}
 .ng-nav nav a,.ng-cek{font-family:"NG Serif",serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
@@ -71,7 +73,8 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
 /* footer */
 .ng-foot{margin-top:40px;background:var(--ng-un);color:#fff;border-top:2px solid var(--ng-hitam);padding:48px clamp(20px,5vw,64px) 24px}
 .ng-foot-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto}
-.ng-foot-in img{background:#fff;border-radius:16px;padding:8px;width:99px;height:auto}
+/* Logo putih langsung di atas ungu, dengan bayangan tinta seperti tombol situs. */
+.lux.ng .ng-foot-logo{display:block;width:116px;height:auto;filter:drop-shadow(2px 2px 0 var(--ng-hitam))}
 .ng-foot h4{font-family:"NG Serif",serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--ng-ku);margin-bottom:10px}
 .ng-foot-in>div:not(:first-child) a{display:block;padding:5px 0;color:#fff;opacity:.92}
 .ng-foot-in a:hover{color:var(--ng-ku)}
@@ -87,7 +90,8 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
 .ng-hero-in{position:relative;background-color:var(--ng-krem);background-image:url("/negoro/img/bunga-pola.png");background-size:360px auto;border-radius:clamp(60px,14vw,260px) clamp(60px,14vw,260px) 0 0;padding:clamp(26px,4vw,56px) clamp(14px,3vw,48px) 0;overflow:hidden}
 .ng-pil{position:relative;background:var(--ng-or);color:#fff;border-radius:clamp(56px,16vw,320px);box-shadow:0 0 0 2px var(--ng-hitam),0 0 0 clamp(10px,1.6vw,22px) var(--ng-ku),0 0 0 calc(clamp(10px,1.6vw,22px) + 2px) var(--ng-hitam)}
 .ng-hero .ng-pil{border-radius:clamp(56px,16vw,320px) clamp(56px,16vw,320px) 0 0;padding:clamp(26px,4vw,56px) clamp(18px,6vw,90px) clamp(150px,19vw,270px);text-align:center;margin:clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0}
-.ng-hero-logo{width:clamp(78px,9vw,120px);height:auto;margin:0 auto;background:#fff;border-radius:18px;padding:6px}
+/* Logo putih langsung di atas pil oranye, senada dengan judul putih bertinta di bawahnya. */
+.lux.ng .ng-hero-logo{display:block;width:clamp(92px,9.5vw,136px);height:auto;margin:0 auto clamp(6px,1vw,12px);filter:drop-shadow(1.5px 1.5px 0 var(--ng-hitam))}
 .ng-judul{display:block;width:min(820px,96%);height:auto;margin:clamp(6px,1.4vw,18px) auto 0}
 .ng-tag{font-family:"NG Serif",serif;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,2.2vw,28px);line-height:1.25;margin-top:clamp(10px,1.6vw,20px)}
 .ng-sub{font-size:clamp(15px,1.4vw,18px);margin:14px auto 0;max-width:640px;line-height:1.5;color:#FFF1E8}
@@ -198,6 +202,7 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
   .ng-tiket,.ng-alur{grid-template-columns:minmax(0,1fr)}
   .ng-cek{display:none}
   .ng-logo span{font-size:17px}
+  .lux.ng .ng-logo{gap:10px}.lux.ng .ng-logo img{height:44px}.lux.ng .ng-logo-garis{height:26px}
   .ng-kepala h2{-webkit-text-stroke:1.5px var(--ng-hitam)}
 }
 @media print{.ng-nav,.ng-foot,.ng-wa,.ng-uji{display:none!important}.lux.ng{background:#fff}}
