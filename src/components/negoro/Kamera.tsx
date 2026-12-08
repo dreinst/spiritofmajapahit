@@ -43,9 +43,9 @@ export default function Kamera({ onCode, petunjuk }: { onCode: (code: string) =>
   }, []);
   return (
     <>
-      <div className="vf st-vf">
+      <div className={`vf st-vf${cam === "denied" ? " mati" : ""}`}>
         <video ref={video} playsInline muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: cam === "on" ? 0.9 : 0 }} />
-        <div className="frame"><i /><i /><i /><i /><div className="line" /></div>
+        {cam !== "denied" && <div className="frame"><i /><i /><i /><i /><div className="line" /></div>}
         <p className="st-vf-ket">{cam === "denied" ? "Kamera tidak diizinkan atau tidak ada. Pakai kolom manual di bawah." : petunjuk}</p>
       </div>
       <canvas ref={canvas} hidden />

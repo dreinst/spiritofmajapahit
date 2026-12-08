@@ -35,7 +35,7 @@ export default function TukarClient({ who, home }: { who: string; home: boolean 
   }, []);
 
   const onCode = useCallback((c: string) => {
-    if (busy) return;
+    if (busy) { getar(false); return setHasil({ ok: false, teks: "Tunggu sebentar", sub: "Layar masih memproses scan sebelumnya. Scan ulang sesudah ini." }); }
     if (kodeTiket(c)) return void cari(c);
     if (!pesanan || !pilih) { getar(false); return setHasil({ ok: false, teks: "Cari pesanan dulu", sub: "Scan QR e-ticket atau ketik kode registrasi, lalu pilih tiket sebelum scan gelang." }); }
     getar(true); setHasil(null); setQr(c.trim().toUpperCase());
@@ -45,10 +45,11 @@ export default function TukarClient({ who, home }: { who: string; home: boolean 
     if (!pesanan || !pilih || !qr) return;
     setBusy(true);
     const r = await api<{ ok: boolean; alasan?: string; qr?: string; name?: string }>("/api/mjpadmin/negoro/tukar", { ticket: pilih, qr });
-    setBusy(false);
+    // Daftar tiket dimuat ulang dulu, baru hasil ditampilkan. Kalau urutannya terbalik,
+    // petugas sempat scan gelang berikutnya saat layar masih sibuk dan scan itu hilang.
+    await cari(pesanan.code, "pertahankan");
     if (r.d.ok) { getar(true); setN((x) => x + 1); setHasil({ ok: true, teks: "Berhasil ditukar", sub: `${r.d.name} · ${pilih} → gelang ${r.d.qr}. Serahkan gelang ke pengunjung.` }); }
     else { getar(false); setHasil({ ok: false, teks: "Penukaran ditolak", sub: r.d.alasan ?? r.d.error }); }
-    await cari(pesanan.code, "pertahankan");
   }
   async function serah(id: string) {
     const r = await api<{ ok: boolean }>("/api/mjpadmin/negoro/tukar", { addon: id });
@@ -61,7 +62,7 @@ export default function TukarClient({ who, home }: { who: string; home: boolean 
     <div className="scan st">
       <StasiunHead judul="Penukaran gelang" who={who} home={home} />
       <Kamera onCode={onCode} petunjuk={langkah} />
-      <Manual onCode={onCode} placeholder="Kode registrasi, kode tiket, atau QR gelang" label="Kode manual" />
+      <Manual onCode={onCode} placeholder="Kode pesanan, tiket, atau gelang" label="Kode pesanan, kode tiket, atau QR gelang" />
 
       {hasil && <div className={`st-hasil ${hasil.ok ? "ok" : "bad"}`} role="status"><b>{hasil.teks}</b>{hasil.sub && <p>{hasil.sub}</p>}</div>}
 
