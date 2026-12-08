@@ -37,3 +37,11 @@ export const mailLayout = (title: string, body: string, acara = "MAJAPAHIT TRAIL
 
 export const button = (href: string, label: string) =>
   `<p style="margin:24px 0"><a href="${href}" style="background:#C9A45C;color:#0D0B0A;text-decoration:none;padding:14px 26px;border-radius:2px;font-weight:bold;letter-spacing:1px;display:inline-block">${label}</a></p>`;
+
+// Email Negoro Aone: merek A-One Trawas (warna KV), tanpa merek The Spirit of Majapahit.
+export const mailNegoro = (title: string, body: string, tanggal: string) => `<!doctype html><html><body style="margin:0;background:#F9FAFC;font-family:Arial,sans-serif;color:#24123F">
+<div style="max-width:560px;margin:0 auto;padding:32px 20px">
+<div style="background:#fff;border:2px solid #16101F;border-radius:24px;padding:28px">
+<p style="margin:0;font-size:12px;letter-spacing:1px;color:#DF4907;font-weight:bold">DOLAN ING NEGORO A-ONE · A-ONE TRAWAS</p>
+<h1 style="font-size:24px;margin:10px 0 16px">${title}</h1>${body}</div>
+<p style="font-size:12px;color:#62557A;text-align:center;margin-top:16px">${tanggal} · A-One Trawas, Mojokerto, Jawa Timur<br>Dolan, Mangan, Nginep, Seneng Bareng</p></div></body></html>`;

@@ -56,6 +56,7 @@ export default async function Bayar({ params }: { params: Promise<{ code: string
                   {paid ? <Link href={`/tiket/${p.ticketCode}`} style={{ color: "var(--batat)", fontWeight: 600 }}>E-ticket →</Link> : <span className="muted mono small">{p.ticketCode}</span>}</div>
               ))}
             </div>
+            {paid && ev === "negoro" && <p className="note" style={{ marginTop: 16 }}>Tukarkan tiap e-ticket dengan gelang ber-QR di Redemption Counter A-One Trawas. Satu e-ticket untuk satu gelang.</p>}
             {paid && reg.items.length > 0 && <p className="note" style={{ marginTop: 16 }}>Add on diambil {trail ? "bersama racepack" : "di meja penukaran tiket"}, cukup tunjukkan salah satu e-ticket di pesanan ini.</p>}
           </div>
           {!paid && <BayarClient code={reg.code} status={reg.status} expiresAt={reg.expiresAt.toISOString()} mode={mode} qris={qris} snapJs={midtrans.snapJs} clientKey={midtrans.clientKey} rekening={s.rekening} total={reg.total} rejectReason={reg.rejectReason} />}

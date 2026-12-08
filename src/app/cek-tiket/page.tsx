@@ -35,8 +35,10 @@ async function cari(form: FormData) {
 
 export default async function Cek({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { m } = await searchParams;
+  // Di domain Negoro Aone halaman ini memakai kerangka A-One Trawas.
+  const negoro = /^(negoroaone\.dpro\.events|negoroaone\.localhost)(:\d+)?$/.test((await headers()).get("host") ?? "");
   return (
-    <Shell>
+    <Shell site={negoro ? "negoro" : "trail"}>
       <div className="narrow" style={{ maxWidth: 680, paddingTop: 40, paddingBottom: 100, position: "relative" }}>
         <p className="eb rel">Cek tiket</p>
         <h1 className="rel" style={{ fontSize: "clamp(50px,7vw,88px)", marginTop: 10 }}>Cari <span className="it">e-ticket.</span></h1>

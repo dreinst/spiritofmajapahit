@@ -207,6 +207,9 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--bata)}
 .st .st-head .disp{font-size:20px;display:block}.st .st-head .mono{font-size:11px;color:#A9AAB2;margin-top:2px}
 .st-pill{background:rgba(255,255,255,.1);color:#fff}
 .st .st-vf{height:240px}
+/* Kamera ditolak atau tidak ada: bingkai bidik disembunyikan, jendela mengecil, kolom manual naik. */
+.st .st-vf.mati{height:auto;min-height:64px;display:flex;align-items:center;justify-content:center}
+.st .st-vf.mati .st-vf-ket{position:static;padding:14px}
 .st-vf-ket{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font-size:13px;color:#fff;z-index:2;text-shadow:0 1px 4px #000}
 .st-manual{display:flex;gap:8px;margin:0 18px 14px}
 .st-manual .input{background:#241A16;color:#fff;box-shadow:0 0 0 1px #3A2C26;min-width:0;flex:1}

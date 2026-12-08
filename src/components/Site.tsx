@@ -109,7 +109,7 @@ export function Footer({ site = "trail" }: { site?: EventSite }) {
   );
 }
 
-export function Stepper({ step, first = "PELARI" }: { step: number; first?: string }) {
-  const labels = [`1. ${first}`, "2. ADD ON", "3. BAYAR"];
+export function Stepper({ step, first = "PELARI", labels: pakai }: { step: number; first?: string; labels?: string[] }) {
+  const labels = pakai ?? [`1. ${first}`, "2. ADD ON", "3. BAYAR"];
   return <div className="stepper">{labels.map((l, i) => <div key={l} className={i + 1 < step ? "d" : i + 1 === step ? "o" : ""}><i /><p>{l}</p></div>)}</div>;
 }

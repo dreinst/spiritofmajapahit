@@ -1,0 +1,209 @@
+/* =====================================================================================================
+   Situs Negoro Aone (gaya KV A-One Trawas): retro 70-an, krem bertabur bunga matahari, pil oranye bertepi
+   kuning, aksen ungu. Huruf padanan OFL dari kv/FONT.md: Shrikhand (Laries), Fraunces (Portland), Outfit (Rundeck).
+   Kelas .ng menimpa variabel .lux, jadi formulir beli, halaman bayar, dan e-ticket ikut bergaya KV.
+   ===================================================================================================== */
+@font-face{font-family:"NG Script";src:url("/negoro/font/shrikhand-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"NG Serif";src:url("/negoro/font/fraunces-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"NG Serif";src:url("/negoro/font/fraunces-latin-900-normal.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"NG Sans";src:url("/negoro/font/outfit-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"NG Sans";src:url("/negoro/font/outfit-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"NG Sans";src:url("/negoro/font/outfit-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"NG Sans";src:url("/negoro/font/outfit-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+
+html:has(.ng),html:has(.ng) body{background:#F9FAFC}
+.lux.ng{
+  --ng-or:#DF4907;--ng-or2:#B83A04;--ng-ku:#FEC549;--ng-ku2:#FDBE0F;--ng-un:#6130BD;--ng-un2:#7659FF;--ng-to:#39C184;--ng-hi:#017A4E;
+  --ng-pink:#FEA4BE;--ng-biru:#75D4F2;--ng-krem:#F9FAFC;--ng-hitam:#16101F;
+  --bg:var(--ng-krem);--surface:#fff;--surface2:#FFF6DF;--ink:#24123F;--muted:#62557A;--line:rgba(36,18,63,.14);--line2:rgba(36,18,63,.3);
+  --soft:#F2ECFA;--on:#fff;--gold:var(--ng-or);--gold2:var(--ng-un);--acc:var(--ng-or);--bata:var(--ng-or);--batat:var(--ng-or2);--prada:var(--ng-ku2);
+  --f-onest:"NG Sans";--f-sans:"NG Sans";--f-disp:"NG Serif";--f-head:"NG Script";--f-body:"NG Sans";--f-serif:"NG Script";
+  --r:28px;--r-s:16px;--bayang:0 0 0 2px var(--ng-hitam),6px 6px 0 var(--ng-ku);
+  background-color:var(--ng-krem);
+  background-image:url("/negoro/img/bunga-pola.png");background-size:360px auto;
+  font-family:"NG Sans",sans-serif;color:var(--ink);overflow-x:clip
+}
+.lux.ng ::selection{background:var(--ng-un);color:#fff}
+.lux.ng :focus-visible{outline:3px solid var(--ng-un);outline-offset:3px;border-radius:8px}
+.lux.ng h1,.lux.ng h2{font-family:"NG Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.05}
+.lux.ng .it{font-family:"NG Script",cursive;font-style:normal;color:var(--ng-or)}
+.lux.ng .eb{font-family:"NG Serif",serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--ng-or)}
+.lux.ng .disp{font-family:"NG Serif",serif;font-weight:900;letter-spacing:0}
+.lux.ng .muted{color:var(--muted)}
+.lux.ng .btn{border-radius:999px;font-family:"NG Serif",serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.lux.ng .btn.r{background:var(--ng-or);color:#fff;box-shadow:0 0 0 2px var(--ng-hitam),4px 4px 0 var(--ng-hitam)}
+.lux.ng .btn.r:hover{background:var(--ng-or2)}
+.lux.ng .btn.k{background:var(--ng-un);color:#fff;box-shadow:0 0 0 2px var(--ng-hitam),4px 4px 0 var(--ng-hitam)}
+.lux.ng .btn.k:hover{background:#4F249F}
+.lux.ng .btn.w,.lux.ng .btn.g{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ng-hitam)}
+.lux.ng .btn.w:hover,.lux.ng .btn.g:hover{background:var(--ng-ku)}
+.lux.ng .btn.wa{background:var(--ng-to);color:var(--ng-hitam);box-shadow:0 0 0 2px var(--ng-hitam)}
+.lux.ng .btn.wa svg{color:var(--ng-hitam)}
+.lux.ng .card,.lux.ng .ticket{border-radius:var(--r);box-shadow:var(--bayang);background:#fff}
+.lux.ng .input,.lux.ng select.input{border-radius:14px;box-shadow:inset 0 0 0 2px var(--line2);background:#fff}
+.lux.ng .input:focus{box-shadow:inset 0 0 0 2px var(--ng-un)}
+.lux.ng .pill{border-radius:999px;font-family:"NG Sans",sans-serif;letter-spacing:.06em}
+.lux.ng .pill.ok{background:#DDF5E8;color:var(--ng-hi)}
+.lux.ng .pill.k{background:var(--ng-un);color:#fff}
+.lux.ng .note{background:#FFF6DF;box-shadow:inset 0 0 0 2px var(--ng-ku);border-radius:16px}
+.lux.ng .err{color:#B42318}
+.lux.ng .sum.total span:last-child{font-family:"NG Serif",serif;font-weight:900;color:var(--ng-or)}
+.lux.ng .stepper .o i{background:var(--ng-or);height:3px}.lux.ng .stepper .d i{background:var(--ng-un)}
+.lux.ng .stepper p{font-family:"NG Serif",serif;font-weight:800}
+.lux.ng .pagehead h1{font-size:clamp(46px,6.4vw,92px);color:var(--ng-or);-webkit-text-stroke:0}
+.lux.ng .qty{border-radius:999px;box-shadow:inset 0 0 0 2px var(--line2)}.lux.ng .qty button{border-radius:999px}
+.lux.ng .opt{border-radius:18px}.lux.ng .opt.on{box-shadow:inset 0 0 0 2px var(--ng-or)}
+.lux.ng .ticket .stub{background:#FFF6DF;color:var(--ng-hitam);border-left:2px dashed var(--ng-hitam)}
+.lux.ng .ticket .stub::before{display:none}
+.lux.ng .ticket .qr{border-radius:16px}
+
+/* header */
+.ng-uji{background:var(--ng-un);color:#fff;font-size:12px;text-align:center;padding:7px 14px;font-weight:600}
+.ng-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px clamp(16px,4vw,48px);background:rgba(249,250,252,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--ng-hitam)}
+.ng-logo{display:flex;align-items:center;gap:10px}
+.ng-logo img{width:58px;height:auto}
+.ng-logo span{font-family:"NG Script",cursive;font-size:20px;line-height:.95;color:var(--ng-or)}
+.ng-nav nav{display:flex;gap:clamp(12px,2vw,26px)}
+.ng-nav nav a,.ng-cek{font-family:"NG Serif",serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ng-nav nav a:hover,.ng-cek:hover{color:var(--ng-or)}
+.ng-nav-r{display:flex;align-items:center;gap:14px}
+
+/* footer */
+.ng-foot{margin-top:40px;background:var(--ng-un);color:#fff;border-top:2px solid var(--ng-hitam);padding:48px clamp(20px,5vw,64px) 24px}
+.ng-foot-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto}
+.ng-foot-in img{background:#fff;border-radius:16px;padding:8px;width:99px;height:auto}
+.ng-foot h4{font-family:"NG Serif",serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--ng-ku);margin-bottom:10px}
+.ng-foot-in>div:not(:first-child) a{display:block;padding:5px 0;color:#fff;opacity:.92}
+.ng-foot-in a:hover{color:var(--ng-ku)}
+.ng-foot p{color:#EDE6FF;line-height:1.55}
+.ng-ic{display:inline-flex!important;align-items:center;gap:8px}
+.ng-script{font-family:"NG Script",cursive;font-size:28px;color:#fff!important;line-height:1.1}
+.ng-caps{font-family:"NG Serif",serif;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--ng-ku)!important}
+.ng-foot-bot{max-width:1280px;margin:32px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);font-size:13px}
+.ng-wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;background:var(--ng-to);color:var(--ng-hitam);font-weight:700;box-shadow:0 0 0 2px var(--ng-hitam),3px 3px 0 var(--ng-hitam)}
+
+/* hero */
+.ng-hero{background:var(--ng-un);padding:clamp(14px,2.4vw,34px) clamp(14px,2.4vw,34px) 0}
+.ng-hero-in{position:relative;background-color:var(--ng-krem);background-image:url("/negoro/img/bunga-pola.png");background-size:360px auto;border-radius:clamp(60px,14vw,260px) clamp(60px,14vw,260px) 0 0;padding:clamp(26px,4vw,56px) clamp(14px,3vw,48px) 0;overflow:hidden}
+.ng-pil{position:relative;background:var(--ng-or);color:#fff;border-radius:clamp(56px,16vw,320px);box-shadow:0 0 0 2px var(--ng-hitam),0 0 0 clamp(10px,1.6vw,22px) var(--ng-ku),0 0 0 calc(clamp(10px,1.6vw,22px) + 2px) var(--ng-hitam)}
+.ng-hero .ng-pil{border-radius:clamp(56px,16vw,320px) clamp(56px,16vw,320px) 0 0;padding:clamp(26px,4vw,56px) clamp(18px,6vw,90px) clamp(150px,19vw,270px);text-align:center;margin:clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0}
+.ng-hero-logo{width:clamp(78px,9vw,120px);height:auto;margin:0 auto;background:#fff;border-radius:18px;padding:6px}
+.ng-judul{display:block;width:min(820px,96%);height:auto;margin:clamp(6px,1.4vw,18px) auto 0}
+.ng-tag{font-family:"NG Serif",serif;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,2.2vw,28px);line-height:1.25;margin-top:clamp(10px,1.6vw,20px)}
+.ng-sub{font-size:clamp(15px,1.4vw,18px);margin:14px auto 0;max-width:640px;line-height:1.5;color:#FFF1E8}
+.ng-hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.lux.ng .ng-hero .btn.r{background:var(--ng-ku2);color:var(--ng-hitam)}
+.lux.ng .ng-hero .btn.r:hover{background:var(--ng-ku)}
+.ng-tangan{position:absolute;bottom:0;width:clamp(150px,27vw,430px);height:auto;pointer-events:none;z-index:2}
+.ng-tangan.kiri{left:0}.ng-tangan.kanan{right:0}
+.ng-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--ng-ku);border-top:2px solid var(--ng-hitam);border-bottom:2px solid var(--ng-hitam)}
+.ng-fakta div{padding:18px clamp(14px,3vw,40px);border-right:2px solid var(--ng-hitam)}
+.ng-fakta div:last-child{border-right:0}
+.ng-fakta .eb{color:var(--ng-un)}
+.ng-fakta b{display:block;font-family:"NG Serif",serif;font-weight:900;font-size:clamp(17px,1.8vw,24px);margin-top:6px;line-height:1.2;color:var(--ng-hitam)}
+
+/* bagian bergaya slide KV: pil oranye bertepi kuning di atas krem */
+.ng-sec{padding:clamp(56px,7vw,110px) clamp(16px,4vw,48px) 0;max-width:1360px;margin:0 auto}
+.ng-sec>.ng-pil{padding:clamp(34px,5vw,70px) clamp(22px,7vw,120px) clamp(38px,5vw,74px)}
+.ng-kepala{text-align:center}
+.ng-kepala h2{font-size:clamp(40px,5.8vw,82px);color:#fff;-webkit-text-stroke:2px var(--ng-hitam);paint-order:stroke fill;text-shadow:0 2px 0 var(--ng-hitam)}
+.ng-kepala .ng-caps{color:#fff!important;margin-top:8px;font-size:clamp(13px,1.3vw,17px)}
+.ng-kepala::after{content:"";display:block;height:2px;background:rgba(255,255,255,.85);margin:clamp(18px,2.4vw,28px) auto 0;max-width:100%}
+.ng-sec .ng-pil p,.ng-sec .ng-pil li{line-height:1.6;font-size:clamp(15px,1.25vw,17px)}
+.ng-teks{max-width:880px;margin:22px auto 0;text-align:center}
+.ng-teks p+p{margin-top:12px}
+.ng-pesan{max-width:760px;margin:24px auto 0;background:#fff;color:var(--ink);border-radius:24px;padding:20px 26px;box-shadow:0 0 0 2px var(--ng-hitam),5px 5px 0 var(--ng-ku2);text-align:center}
+.ng-pesan .eb{color:var(--ng-un)}
+.ng-pesan p{margin-top:6px;font-weight:600}
+.ng-matahari{display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:var(--ng-ku)}
+
+/* jadwal 3 hari */
+.ng-hari{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ng-hari article{background:#fff;color:var(--ink);border-radius:26px;padding:22px 22px 24px;box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-hari article.puncak{background:var(--ng-ku);box-shadow:0 0 0 2px var(--ng-hitam),5px 5px 0 var(--ng-un)}
+.ng-hari h3{font-family:"NG Serif",serif;font-weight:900;font-size:22px;letter-spacing:.02em;margin-top:4px}
+.ng-hari ul{margin-top:12px;padding-left:20px}
+.ng-hari li{font-size:15px!important}
+.ng-hari .eb{color:var(--ng-un)}
+.ng-catat{text-align:center;margin-top:20px;font-size:15px!important}
+
+/* distrik */
+.ng-distrik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ng-distrik article{background:#fff;color:var(--ink);border-radius:26px;padding:22px;box-shadow:0 0 0 2px var(--ng-hitam);display:flex;flex-direction:column}
+.ng-distrik h3{font-family:"NG Script",cursive;font-weight:400;font-size:32px;color:var(--ng-or);line-height:1.1}
+.ng-distrik .ket{margin-top:6px;color:var(--muted);font-size:14.5px!important}
+.ng-item{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ng-item span{font-family:"NG Serif",serif;font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:#FFF6DF;border-radius:999px;padding:6px 10px;box-shadow:inset 0 0 0 1.5px var(--ng-ku2)}
+.ng-stiker{margin-top:auto;padding-top:14px}
+.ng-stiker span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.ng-stiker .ya{background:var(--ng-to);color:var(--ng-hitam)}
+.ng-stiker .tidak{background:#EEE9F5;color:var(--muted)}
+
+/* meet the stars */
+.ng-bintang{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.ng-bintang h2{text-align:left}
+.ng-bintang .ng-caps{font-size:clamp(20px,2.6vw,34px);color:#fff!important;margin-top:10px}
+.ng-bulat{aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ng-hitam),0 0 0 14px var(--ng-ku),0 0 0 16px var(--ng-hitam);display:grid;place-items:center;text-align:center;padding:12%;color:var(--ink);max-width:320px;width:100%;justify-self:center}
+.ng-bulat b{font-family:"NG Script",cursive;font-weight:400;font-size:clamp(30px,3.6vw,46px);color:var(--ng-un);line-height:1.05}
+
+/* tiket */
+.ng-presale{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.ng-presale span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-family:"NG Serif",serif;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:13px;box-shadow:0 0 0 2px var(--ng-hitam);color:var(--ng-hitam)}
+.ng-presale .pre{background:var(--ng-pink)}.ng-presale .spot{background:var(--ng-biru)}.ng-presale .hemat{background:#fff}
+.ng-tiket{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.ng-tiket article{background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 0 0 2px var(--ng-hitam);display:flex;flex-direction:column;overflow:hidden}
+.ng-tiket .kepala{padding:16px 20px;border-bottom:2px solid var(--ng-hitam)}
+.ng-tiket .kepala h3{font-family:"NG Serif",serif;font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.ng-tiket .t0 .kepala{background:var(--ng-biru)}.ng-tiket .t1 .kepala{background:var(--ng-ku2)}.ng-tiket .t2 .kepala{background:var(--ng-pink)}.ng-tiket .t3 .kepala{background:var(--ng-ku)}
+.ng-tiket .isi{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ng-tiket .isi p{font-size:14.5px!important;color:var(--muted)}
+.ng-tiket .harga{margin-top:auto}
+.ng-tiket .harga s{color:var(--muted);font-size:14px}
+.ng-tiket .harga b{display:block;font-family:"NG Serif",serif;font-weight:900;font-size:28px;color:var(--ng-or);line-height:1.1}
+.ng-tiket .sisa{font-size:12.5px;color:var(--muted)}
+
+/* alur gelang dan stiker */
+.ng-alur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px;counter-reset:alur}
+.ng-alur li{list-style:none;background:#fff;color:var(--ink);border-radius:24px;padding:20px 18px;box-shadow:0 0 0 2px var(--ng-hitam);position:relative}
+.ng-alur li::before{counter-increment:alur;content:counter(alur);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ng-ku2);box-shadow:0 0 0 2px var(--ng-hitam);font-family:"NG Serif",serif;font-weight:900;font-size:18px;margin-bottom:12px}
+.ng-alur b{display:block;font-family:"NG Serif",serif;font-weight:900;font-size:17px;line-height:1.2}
+.ng-alur p{margin-top:6px;font-size:14px!important;color:var(--muted)}
+.ng-zona{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.ng-zona span{background:var(--ng-to);color:var(--ng-hitam);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:0 0 0 2px var(--ng-hitam)}
+
+/* tanya jawab dan penutup */
+.ng-faq{max-width:980px;margin:0 auto}
+.ng-faq h2{color:var(--ng-or);text-align:center;font-size:clamp(40px,5vw,72px)}
+.lux.ng .faq{background:#fff;border-radius:20px;box-shadow:0 0 0 2px var(--ng-hitam);margin-top:12px;padding:0 20px}
+.lux.ng .faq summary{font-weight:700}
+.ng-akhir{text-align:center}
+.ng-akhir h2{font-size:clamp(40px,10.5vw,140px);color:#fff;-webkit-text-stroke:2px var(--ng-hitam);paint-order:stroke fill}
+.ng-akhir .ng-caps{color:#fff!important;font-size:clamp(16px,2vw,24px);margin-top:10px}
+
+@media (max-width:1100px){
+  .ng-nav nav{display:none}
+  .ng-tiket{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-alur{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-distrik{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .ng-hari,.ng-distrik,.ng-bintang,.ng-foot-in{grid-template-columns:minmax(0,1fr)}
+  .ng-fakta{grid-template-columns:minmax(0,1fr)}
+  .ng-fakta div{border-right:0;border-bottom:2px solid var(--ng-hitam)}.ng-fakta div:last-child{border-bottom:0}
+  .ng-sec>.ng-pil{border-radius:44px;padding:34px 18px 38px}
+  .ng-bintang h2{text-align:center}.ng-bintang .ng-caps{text-align:center}
+  .ng-wa span{display:none}.ng-wa{width:48px;padding:0;justify-content:center}
+}
+@media (max-width:520px){
+  .ng-tiket,.ng-alur{grid-template-columns:minmax(0,1fr)}
+  .ng-cek{display:none}
+  .ng-logo span{font-size:17px}
+  .ng-kepala h2{-webkit-text-stroke:1.5px var(--ng-hitam)}
+}
+@media print{.ng-nav,.ng-foot,.ng-wa,.ng-uji{display:none!important}.lux.ng{background:#fff}}
+.ng-denah{display:flex;justify-content:center;margin-top:26px}
+.ng-denah img{width:min(360px,80%);height:auto}
+.ng-akhir .ng-tangan{width:clamp(130px,24vw,380px)}
+.ng-nw{white-space:nowrap}
+/* Halaman selain landing (beli, bayar, e-ticket, cek tiket) berisi paragraf langsung di atas latar, jadi polanya ditipiskan supaya teks tetap terbaca. */
+.lux.ng:not(:has(.ng-hero)){background-image:url("/negoro/img/bunga-pola-tipis.png")}

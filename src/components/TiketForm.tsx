@@ -21,9 +21,10 @@ function Qty({ value, onChange, max = 10 }: { value: number; onChange: (n: numbe
   );
 }
 
-// Pembelian tiket Konser Majapahit dan Musical Journey: kelas tiket + nama pemegang, add on, lalu bayar.
-export default function TiketForm({ event, nama, pilihan, sisa, settings: s, checkIn, qrisOnly }: {
-  event: "konser" | "mj"; nama: string; pilihan: Pilihan[]; sisa: Record<string, number>; settings: Settings; checkIn: string; qrisOnly?: boolean;
+// Pembelian tiket Konser Majapahit, Musical Journey, dan Negoro Aone: kelas tiket + nama pemegang, add on, lalu bayar.
+// Negoro Aone tanpa langkah add on (addon=false): paket menginap sudah berupa kelas tiket Package.
+export default function TiketForm({ event, nama, pilihan, sisa, settings: s, checkIn, qrisOnly, addon: pakaiAddon = true, judul }: {
+  event: "konser" | "mj" | "negoro"; nama: string; pilihan: Pilihan[]; sisa: Record<string, number>; settings: Settings; checkIn: string; qrisOnly?: boolean; addon?: boolean; judul?: string;
 }) {
   const router = useRouter();
   const query = useSearchParams();
@@ -69,6 +70,7 @@ export default function TiketForm({ event, nama, pilihan, sisa, settings: s, che
     return "";
   }
   function go(n: number) {
+    if (!pakaiAddon && n === 2) n = n > step ? 3 : 1;
     if (n > step) { for (let i = step; i < n; i++) { const e = validate(i); if (e) return setErr(e); } }
     setErr(""); setStep(n); window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -91,12 +93,13 @@ export default function TiketForm({ event, nama, pilihan, sisa, settings: s, che
   }
 
   const titles = [["Pilih", "tiket."], ["Tambah", "add on."], ["Ringkasan dan", "bayar."]];
+  const langkah = pakaiAddon ? step : step === 3 ? 2 : 1, jumlahLangkah = pakaiAddon ? 3 : 2;
   return (
     <div style={{ paddingBottom: 90 }}>
       <div className="pagehead">
-        <p className="eb">Tiket {nama} 2027 · langkah {step} dari 3</p>
+        <p className="eb">{judul ?? `Tiket ${nama} 2027`} · langkah {langkah} dari {jumlahLangkah}</p>
         <h1>{titles[step - 1][0]} <span className="it">{titles[step - 1][1]}</span></h1>
-        <Stepper step={step} first="TIKET" />
+        <Stepper step={langkah} first="TIKET" labels={pakaiAddon ? undefined : ["1. TIKET", "2. BAYAR"]} />
       </div>
       <div className="narrow" style={{ marginTop: 26 }}>
         <div key={step} className="langkah">
@@ -108,8 +111,8 @@ export default function TiketForm({ event, nama, pilihan, sisa, settings: s, che
                   return (
                     <div key={p.id} className="card" style={{ padding: 24, opacity: habis ? 0.55 : 1 }}>
                       <div className="line-item" style={{ padding: 0, border: 0 }}>
-                        <div><b style={{ fontSize: 18 }}>{p.label}</b><p className="muted small">{p.ket}</p><b className="disp" style={{ fontSize: 26, color: "var(--batat)", textTransform: "none" }}>{rp(p.harga)}</b>
-                          <span className="muted tiny" style={{ marginLeft: 8 }}>{habis ? "Kuota penuh" : `Sisa ${sisa[p.id].toLocaleString("id-ID")}`}</span></div>
+                        <div><b style={{ fontSize: 18 }}>{p.label}</b><p className="muted small">{p.ket}</p>{p.normal && p.normal > p.harga && <s className="muted small" style={{ display: "block", marginTop: 6 }}>{rp(p.normal)}</s>}<b className="disp" style={{ fontSize: 26, color: "var(--batat)", textTransform: "none", whiteSpace: "nowrap" }}>{rp(p.harga)}</b>
+                          <span className="muted tiny" style={{ display: p.normal ? "block" : undefined, marginLeft: p.normal ? 0 : 8 }}>{habis ? "Kuota penuh" : `Sisa ${sisa[p.id].toLocaleString("id-ID")}`}</span></div>
                         <Qty value={n} max={Math.min(10, sisa[p.id] ?? 0)} onChange={(v) => setQty({ ...qty, [p.id]: v })} />
                       </div>
                       {n > 0 && (
@@ -218,7 +221,7 @@ export default function TiketForm({ event, nama, pilihan, sisa, settings: s, che
         {err && step < 3 && <p className="err" style={{ marginTop: 16 }} role="alert">{err}</p>}
         <div className="between" style={{ marginTop: 26, alignItems: "center" }}>
           {step > 1 ? <button className="btn w" onClick={() => go(step - 1)}><Icon name="back" size={16} />Kembali</button> : <span />}
-          {step < 3 && <div className="row"><span className="muted small">Total sementara <b style={{ color: "var(--ink)" }}>{rp(tiket + addon)}</b></span><button className="btn k" onClick={() => go(step + 1)}>{step === 1 ? "Lanjut ke add on" : addon ? "Lanjut ke pembayaran" : "Lewati add on"} <Icon name="arrow" size={16} /></button></div>}
+          {step < 3 && <div className="row"><span className="muted small">Total sementara <b style={{ color: "var(--ink)" }}>{rp(tiket + addon)}</b></span><button className="btn k" onClick={() => go(step + 1)}>{step === 1 ? (pakaiAddon ? "Lanjut ke add on" : "Lanjut ke pembayaran") : addon ? "Lanjut ke pembayaran" : "Lewati add on"} <Icon name="arrow" size={16} /></button></div>}
         </div>
       </div>
     </div>

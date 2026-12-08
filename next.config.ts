@@ -7,6 +7,7 @@ const H = {
   trail: "(trailrun-majapahit\\.dpro\\.events|trailrun\\.localhost)",
   konser: "(konser-majapahit\\.dpro\\.events|konser\\.localhost)",
   mj: "(musicaljourney-majapahit\\.dpro\\.events|musicaljourney\\.localhost)",
+  negoro: "(negoroaone\\.dpro\\.events|negoroaone\\.localhost)",
 };
 const di = (k: keyof typeof H) => [{ type: "host" as const, value: H[k] }];
 
@@ -72,13 +73,21 @@ const nextConfig: NextConfig = {
         { source: "/beli", has: di("konser"), destination: "/konser/beli" },
         { source: "/", has: di("mj"), destination: "/musical-journey" },
         { source: "/beli", has: di("mj"), destination: "/musical-journey/beli" },
+        { source: "/", has: di("negoro"), destination: "/negoro-aone" },
+        { source: "/beli", has: di("negoro"), destination: "/negoro-aone/beli" },
       ],
     };
   },
   // Tiap halaman dibuka di domain acaranya; tautan lama (misalnya majapahit.dpro.events/daftar) tetap berfungsi.
   async redirects() {
-    const ke = (k: "payung" | "trail" | "konser" | "mj", path = "") => siteBase(k) + path;
+    const ke = (k: keyof typeof H, path = "") => siteBase(k) + path;
     return [
+      // Negoro Aone merek sendiri (A-One Trawas): halaman The Spirit of Majapahit tidak dibuka di domainnya, dan
+      // /negoro-aone di domain Majapahit diarahkan ke domain Negoro.
+      { source: "/negoro-aone", has: di("negoro"), destination: "/", permanent: false },
+      { source: "/negoro-aone/beli", has: di("negoro"), destination: "/beli", permanent: false },
+      ...["/daftar", "/acara", "/konser/:p*", "/musical-journey/:p*", "/medali", "/link", "/gapura/:p*"].map((source) => ({ source, has: di("negoro"), destination: "/", permanent: false })),
+      ...(["payung", "trail", "konser", "mj"] as const).map((k) => ({ source: "/negoro-aone/:p*", has: di(k), destination: ke("negoro", "/"), permanent: false })),
       { source: "/sumber-aset", destination: "/", permanent: false },
       { source: "/daftar", has: di("payung"), destination: ke("trail", "/daftar"), permanent: false },
       { source: "/acara", has: di("payung"), destination: ke("trail", "/"), permanent: false },
@@ -110,6 +119,7 @@ const nextConfig: NextConfig = {
       { source: "/spirit/:path*", headers: [{ key: "Content-Security-Policy", value: csp3d }] },
       { source: "/", has: di("payung"), headers: [{ key: "Content-Security-Policy", value: csp3d }] },
       { source: "/spirit/aset/:path*", headers: longCache },
+      { source: "/negoro/:path*", headers: longCache },
       { source: "/texture/:path*", headers: longCache },
     ];
   },
