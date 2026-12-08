@@ -280,3 +280,52 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
   .lux.ng .btn{white-space:normal;height:auto;min-height:48px;padding-top:8px;padding-bottom:8px;text-align:center;line-height:1.25;letter-spacing:.05em}
   .lux.ng .btn.lg{min-height:56px}.lux.ng .btn.sm{min-height:44px;padding-left:16px;padding-right:16px}
 }
+
+/* ===== Usulan isi baru (brief opsi isi, 8 Des 2026), tampil hanya di beranda ?opsi=a dan ?opsi=b ===== */
+/* Hitung mundur di hero: kotak putih bergaris hitam seperti kartu jadwal, angka Fraunces ungu. */
+.ng-hitung{max-width:520px;margin:22px auto 0}
+.ng-hitung-judul{font-family:"NG Serif",serif;font-weight:800;font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.ng-hitung-kotak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);margin-top:10px}
+.ng-hitung-kotak div{background:#fff;color:var(--ink);border-radius:18px;padding:10px 4px 9px;box-shadow:0 0 0 2px var(--ng-hitam),4px 4px 0 var(--ng-un)}
+.ng-hitung-kotak b{display:block;font-family:"NG Serif",serif;font-weight:900;font-size:clamp(26px,3.4vw,42px);line-height:1;color:var(--ng-un);font-variant-numeric:tabular-nums}
+.ng-hitung-kotak .eb{display:block;margin-top:5px;font-size:11px}
+/* Aturan gelang: kartu putih di dalam pil Gelang dan Stiker, nomor bulat kuning seperti alur. */
+.ng-aturan{background:#fff;color:var(--ink);border-radius:26px;padding:24px clamp(20px,3vw,32px) 26px;margin-top:26px;box-shadow:0 0 0 2px var(--ng-hitam),5px 5px 0 var(--ng-ku2);scroll-margin-top:90px}
+.ng-aturan h3{font-family:"NG Script",cursive;font-weight:400;font-size:clamp(28px,3vw,36px);color:var(--ng-or);line-height:1.1;text-align:center}
+.ng-aturan ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-top:18px;padding:0;counter-reset:aturan}
+.ng-aturan li{list-style:none;position:relative;padding-left:50px;min-height:36px}
+.ng-aturan li::before{counter-increment:aturan;content:counter(aturan);position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ng-ku2);box-shadow:0 0 0 2px var(--ng-hitam);font-family:"NG Serif",serif;font-weight:900;font-size:16px}
+.ng-aturan b{display:block;font-family:"NG Serif",serif;font-weight:900;font-size:16.5px;line-height:1.25}
+.ng-aturan p{margin-top:3px;font-size:14.5px!important;color:var(--muted)}
+/* Bagian polos di atas krem (seperti Tanya jawab): judul script oranye, kartu putih bergaris hitam. */
+.ng-polos{max-width:1180px;margin:0 auto;scroll-margin-top:70px}
+.ng-polos>h2{color:var(--ng-or);text-align:center;font-size:clamp(40px,5vw,72px)}
+.ng-polos-sub{text-align:center;margin-top:8px;font-family:"NG Serif",serif;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(13px,1.3vw,16px);color:var(--ng-un)}
+.ng-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+.ng-kartu{background:#fff;color:var(--ink);border-radius:26px;padding:24px clamp(20px,2.6vw,30px) 26px;box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-kartu>.eb{color:var(--ng-un);font-size:13px}
+.ng-kartu li{line-height:1.55;font-size:15px}
+.ng-nomor{margin-top:14px;padding:0;counter-reset:nomor}
+.ng-nomor li{list-style:none;position:relative;padding-left:34px}
+.ng-nomor li+li,.ng-larang li+li{margin-top:10px}
+.ng-nomor li::before{counter-increment:nomor;content:counter(nomor) ".";position:absolute;left:0;top:0;font-family:"NG Serif",serif;font-weight:900;color:var(--ng-or)}
+.ng-larang{margin-top:14px;padding:0}
+.ng-larang li{list-style:none;position:relative;padding-left:36px;min-height:24px}
+.ng-larang li::before{content:"×";position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ng-or);color:#fff;font-weight:800;font-size:17px;line-height:1;box-shadow:0 0 0 2px var(--ng-hitam)}
+/* Tanya jawab berkelompok: pita kelompok di atas, judul kelompok Fraunces ungu. */
+.ng-faq-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.ng-faq-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ng-hitam);font-family:"NG Serif",serif;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.ng-faq-nav a:hover{background:var(--ng-ku)}
+.ng-faq-grup{margin-top:34px;scroll-margin-top:90px}
+.ng-faq-grup h3{font-family:"NG Serif",serif;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ng-un)}
+/* Penanda data yang belum ada: pita merah muda bergaris hitam dengan matahari, bukan kotak kosong. */
+.ng-menyusul{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:var(--ng-pink);color:var(--ng-hitam);box-shadow:0 0 0 2px var(--ng-hitam);font-family:"NG Serif",serif;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ng-menyusul .ng-matahari{color:var(--ng-or)}
+@media (max-width:760px){
+  .ng-aturan ol,.ng-dua{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .ng-hitung-kotak{gap:8px}
+  .ng-hitung-kotak div{border-radius:14px;padding:9px 2px 8px}
+  .ng-hitung-kotak .eb{font-size:10px;letter-spacing:.08em}
+}

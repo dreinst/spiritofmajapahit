@@ -5,6 +5,8 @@ import { rupiah } from "@/lib/format";
 import { MIN_ZONA } from "@/lib/negoro";
 import { waNegoro } from "@/lib/negoro-kontak";
 import { getSettings, pilihanAcara, terpakai } from "@/lib/settings";
+import HitungMundur from "@/components/negoro/HitungMundur";
+import { AturanGelang, AturanPengunjung, FaqKelompok, Kepala, Matahari, bacaOpsi, hariPertama } from "@/components/negoro/OpsiIsi";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -28,16 +30,11 @@ const DISTRIK: [string, string, string[]][] = [
   ["Perayaan", "Panggung utama, countdown, dan perayaan Tahun Baru.", ["Panggung utama", "Countdown", "Perayaan Tahun Baru"]],
 ];
 
-function Matahari() {
-  return <svg className="ng-matahari" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="5" />{Array.from({ length: 12 }, (_, i) => <path key={i} d="M12 0.5 13.2 6 10.8 6Z" transform={`rotate(${i * 30} 12 12)`} />)}</g></svg>;
-}
-
-function Kepala({ judul, sub }: { judul: string; sub: React.ReactNode }) {
-  return <div className="ng-kepala"><h2>{judul}</h2><p className="ng-caps">{sub}</p></div>;
-}
-
-export default async function NegoroAone() {
-  const [s, used] = await Promise.all([getSettings(), terpakai()]);
+// Usulan isi baru dipilih lewat query: ?opsi=a atau ?opsi=b (lihat OpsiIsi.tsx). Tanpa query, isi lama.
+export default async function NegoroAone({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const [s, used, q] = await Promise.all([getSettings(), terpakai(), searchParams]);
+  const opsi = bacaOpsi(q.opsi);
+  const mulai = opsi ? hariPertama(s.tanggalNegoro) : null;
   const tiket = pilihanAcara(s, "negoro");
   const zona = s.zonaNegoro.map((z) => z.nama);
   const zonaStiker = (d: string) => zona.some((z) => z.toLowerCase() === d.toLowerCase());
@@ -52,6 +49,7 @@ export default async function NegoroAone() {
             <img src="/negoro/img/lencana.png" alt="" width={56} height={56} style={{ margin: "clamp(8px,1.4vw,16px) auto 0", width: "clamp(40px,4vw,56px)", height: "auto" }} />
             <p className="ng-tag">Dolan, Mangan, Nginep,<br />Seneng Bareng</p>
             <p className="ng-sub">Perayaan Tahun Baru di A-One Trawas. Satu destinasi untuk keluarga, teman, dan pasangan, dari 30 Desember 2026 sampai 1 Januari 2027.</p>
+            {mulai && <HitungMundur target={mulai.iso} label={mulai.label} />}
             <div className="cta"><Link href="/beli" className="btn r lg">Beli tiket{presale ? `, hemat ${s.diskonNegoro}%` : ""} <Icon name="arrow" size={18} /></Link><Link href="#jadwal" className="btn w lg">Lihat jadwal</Link></div>
           </div>
           <img src="/negoro/img/tangan-kiri.png" alt="" className="ng-tangan kiri" width={900} height={511} />
@@ -151,21 +149,25 @@ export default async function NegoroAone() {
             <li><b>Lucky draw</b><p>Bawa gelang dengan minimal {MIN_ZONA} stiker dari zona berbeda ke Lucky Draw Counter.</p></li>
           </ol>
           <div className="ng-zona">{zona.map((z) => <span key={z}>{z}</span>)}</div>
-          <p className="ng-catat">Jaga gelang sampai acara selesai. Gelang yang hilang tidak bisa diganti.</p>
+          {opsi ? <AturanGelang /> : <p className="ng-catat">Jaga gelang sampai acara selesai. Gelang yang hilang tidak bisa diganti.</p>}
         </div>
       </section>
 
-      <section className="ng-sec ng-faq" id="faq">
-        <h2>Tanya jawab</h2>
-        {[
-          ["Apa yang saya terima setelah membayar?", "E-ticket ber-QR untuk setiap pemegang tiket, dikirim ke email pemesan. Di lokasi, e-ticket ditukar dengan gelang di Redemption Counter. Gelang itulah tanda masuk selama acara."],
-          ["Bisakah satu pesanan untuk beberapa orang?", "Bisa, sampai 20 tiket per pesanan. Tiap tiket punya kode sendiri dan ditukar dengan gelangnya masing-masing."],
-          ["Apa beda harga presale dan on the spot?", presale ? `Selama presale, pembelian online hemat ${s.diskonNegoro}% untuk semua kategori. On the spot memakai harga normal.` : "Saat ini tiket dijual dengan harga normal."],
-          ["Bagaimana cara ikut lucky draw?", `Masuk lewat gate dulu, lalu kumpulkan stiker dari minimal ${MIN_ZONA} zona berbeda. Datang ke Lucky Draw Counter dan tunjukkan gelang. Satu gelang hanya bisa didaftarkan sekali.`],
-          ["Bagaimana kalau gelang hilang?", "Gelang yang hilang tidak bisa diganti dan tidak bisa dipakai masuk lagi. Simpan gelang di pergelangan tangan sampai acara selesai."],
-        ].map(([q, a]) => <details key={q} className="faq"><summary><span>{q}</span><span>+</span></summary><p>{a}</p></details>)}
-        <div style={{ textAlign: "center", marginTop: 26 }}><a href={waNegoro()} target="_blank" rel="noopener" className="btn wa lg"><WaIcon />Tanya lewat WhatsApp</a></div>
-      </section>
+      {opsi && <AturanPengunjung />}
+
+      {opsi ? <FaqKelompok kategori={tiket.map((t) => t.nama)} presale={presale} diskon={s.diskonNegoro} zona={zona} /> : (
+        <section className="ng-sec ng-faq" id="faq">
+          <h2>Tanya jawab</h2>
+          {[
+            ["Apa yang saya terima setelah membayar?", "E-ticket ber-QR untuk setiap pemegang tiket, dikirim ke email pemesan. Di lokasi, e-ticket ditukar dengan gelang di Redemption Counter. Gelang itulah tanda masuk selama acara."],
+            ["Bisakah satu pesanan untuk beberapa orang?", "Bisa, sampai 20 tiket per pesanan. Tiap tiket punya kode sendiri dan ditukar dengan gelangnya masing-masing."],
+            ["Apa beda harga presale dan on the spot?", presale ? `Selama presale, pembelian online hemat ${s.diskonNegoro}% untuk semua kategori. On the spot memakai harga normal.` : "Saat ini tiket dijual dengan harga normal."],
+            ["Bagaimana cara ikut lucky draw?", `Masuk lewat gate dulu, lalu kumpulkan stiker dari minimal ${MIN_ZONA} zona berbeda. Datang ke Lucky Draw Counter dan tunjukkan gelang. Satu gelang hanya bisa didaftarkan sekali.`],
+            ["Bagaimana kalau gelang hilang?", "Gelang yang hilang tidak bisa diganti dan tidak bisa dipakai masuk lagi. Simpan gelang di pergelangan tangan sampai acara selesai."],
+          ].map(([q, a]) => <details key={q} className="faq"><summary><span>{q}</span><span>+</span></summary><p>{a}</p></details>)}
+          <div style={{ textAlign: "center", marginTop: 26 }}><a href={waNegoro()} target="_blank" rel="noopener" className="btn wa lg"><WaIcon />Tanya lewat WhatsApp</a></div>
+        </section>
+      )}
 
       <section className="ng-sec ng-akhir">
         <div className="ng-pil" style={{ paddingBottom: "clamp(150px,19vw,260px)", position: "relative", overflow: "hidden" }}>
