@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { situsDariHost } from "@/lib/sites";
 import { ORDER_RE, TICKET_RE } from "@/lib/codes";
 import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
@@ -36,7 +37,7 @@ async function cari(form: FormData) {
 export default async function Cek({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { m } = await searchParams;
   // Di domain Negoro Aone halaman ini memakai kerangka A-One Trawas.
-  const negoro = /^(negoroaone\.dpro\.events|negoroaone\.localhost)(:\d+)?$/.test((await headers()).get("host") ?? "");
+  const negoro = situsDariHost((await headers()).get("host")) === "negoro";
   return (
     <Shell site={negoro ? "negoro" : "trail"}>
       <div className="narrow" style={{ maxWidth: 680, paddingTop: 40, paddingBottom: 100, position: "relative" }}>

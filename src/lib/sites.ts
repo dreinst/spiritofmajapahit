@@ -23,3 +23,9 @@ const PORT = process.env.NEXT_PUBLIC_DEV_PORT || "3077";
 // Alamat dasar tiap situs, dipakai untuk menu silang dan tautan di email.
 export const siteBase = (k: SiteKey) => (DEV ? `http://${SITES[k].dev}:${PORT}` : `https://${SITES[k].host}`);
 export const isEvent = (v: string): v is EventKey => (EVENT_KEYS as string[]).includes(v);
+
+// Situs dari header host (domain produksi atau *.localhost saat uji). Null kalau host tidak dikenal.
+export function situsDariHost(host: string | null | undefined): SiteKey | null {
+  const h = (host ?? "").toLowerCase().replace(/:\d+$/, "");
+  return (Object.keys(SITES) as SiteKey[]).find((k) => SITES[k].host === h || SITES[k].dev === h) ?? null;
+}
