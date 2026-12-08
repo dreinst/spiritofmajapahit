@@ -248,6 +248,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--bata)}
 .st-menu{display:flex;flex-direction:column;gap:12px;margin:14px 18px}
 .st-menu a{display:block;background:#fff;color:var(--ink);border-radius:22px;padding:20px}
 .st-menu a b{display:block;font-size:22px}.st-menu a span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+/* Perapian stasiun (audit 8 Des 2026): tombol atas setinggi jari, contoh di kolom manual tidak terpotong, latar gelap penuh di layar lebar. */
+body:has(.scan.st){background:var(--malam)}
+.st .st-head .st-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+.st-manual .input{padding:0 14px}
+.st-manual .input::placeholder{font-size:14px}
+.st-sesi .lnk-u{display:inline-block;padding:14px 6px;margin:-14px 0}
 
 /* ===== error ===== */
 .errpage{min-height:78vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;padding:60px var(--pad);max-width:1240px;margin:0 auto}
