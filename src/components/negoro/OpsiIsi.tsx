@@ -142,3 +142,111 @@ export function FaqKelompok({ kategori, presale, diskon, zona }: { kategori: str
     </section>
   );
 }
+
+// ===== Opsi B: bagian yang datanya menyusul dari A-One =====
+// Semua bagian di bawah hanya memuat fakta yang sudah ada di situs (lokasi, tanggal, isi jadwal, distrik, zona,
+// kelas tiket Package). Yang belum ada datanya tampil sebagai daftar "segera diumumkan", tanpa jam, alamat, atau
+// rute karangan. Ganti daftar itu dengan data resmi begitu A-One mengirimnya.
+
+const Tunggu = ({ isi }: { isi: string[] }) => <ul className="ng-tunggu">{isi.map((x) => <li key={x}>{x}</li>)}</ul>;
+
+// Rundown 31 Desember: urutan kegiatan dari jadwal yang sudah ada, jamnya menyusul. Satu-satunya jam yang ditulis
+// adalah 00.00 untuk pergantian tahun.
+export function Rundown({ kegiatan }: { kegiatan: string[] }) {
+  return (
+    <section className="ng-sec ng-polos" id="rundown">
+      <h2>Rundown</h2>
+      <p className="ng-polos-sub">Kamis, 31 Desember 2026 · malam puncak</p>
+      <div className="ng-kartu ng-rundown">
+        <ol>
+          {kegiatan.map((x) => <li key={x}><span className="ng-menyusul"><Matahari />Jam menyusul</span><b>{x}</b></li>)}
+          <li className="puncak"><span className="ng-jam">00.00</span><b>Pergantian tahun 2026 ke 2027</b></li>
+        </ol>
+        <p className="ng-rundown-catat">Jam tiap kegiatan, termasuk rundown 30 Desember dan 1 Januari, segera diumumkan di halaman ini.</p>
+      </div>
+    </section>
+  );
+}
+
+// Peta area dan titik layanan. denah.png adalah denah area penonton di depan panggung (Festival, Silver, VIP),
+// bukan peta kawasan, jadi tidak dipakai di sini. Fungsi tiap titik dari alur sistem, posisinya menunggu peta resmi.
+export function PetaLayanan({ zona }: { zona: string[] }) {
+  const titik: [string, string][] = [
+    ["Gate masuk", "Gelang di-scan untuk masuk area acara. Satu gelang untuk satu kali masuk."],
+    ["Redemption Counter", "Tempat menukar e-ticket dengan gelang, satu gelang untuk tiap tiket."],
+    ["Lucky Draw Counter", `Tempat mendaftarkan gelang berstiker minimal ${MIN_ZONA} zona untuk lucky draw.`],
+    ["Panggung utama", "Di distrik Perayaan, tempat countdown dan perayaan Tahun Baru."],
+  ];
+  return (
+    <section className="ng-sec" id="peta">
+      <div className="ng-pil">
+        <Kepala judul="Peta Area" sub="Titik layanan di NEGoro A-ONE" />
+        <div className="ng-peta">
+          <div className="ng-peta-tunggu">
+            <div>
+              <img src="/negoro/img/lencana.png" alt="" width={64} height={64} />
+              <h3>Peta area segera diumumkan</h3>
+              <p>Peta resmi kawasan, posisi gate, counter, dan tiap distrik dipasang di sini menjelang acara.</p>
+            </div>
+          </div>
+          <div className="ng-layanan">
+            {titik.map(([j, k]) => <article key={j}><h3>{j}</h3><p>{k}</p><Menyusul teks="Posisi menyusul" /></article>)}
+            <article className="lebar"><h3>{zona.length} zona stiker</h3><p>Ikuti aktivitas di tiap zona dan tempel stikernya di gelang.</p><div className="ng-zona">{zona.map((z) => <span key={z}>{z}</span>)}</div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Paket menginap: yang sudah pasti diambil dari kelas tiket Package dan jadwal (check-in 30 Des, check-out 1 Jan).
+export function PaketMenginap({ paket }: { paket?: { id: string; nama: string; ket: string } }) {
+  return (
+    <section className="ng-sec ng-polos" id="menginap">
+      <h2>Paket menginap</h2>
+      <p className="ng-polos-sub">{paket?.nama ?? "Package"}, menginap bersama tiket acara</p>
+      <div className="ng-dua">
+        <article className="ng-kartu">
+          <p className="eb">Yang sudah pasti</p>
+          <ul className="ng-pasti">
+            <li>Menginap di A-One Trawas selama periode acara, 30 Desember 2026 sampai 1 Januari 2027.</li>
+            <li>Sudah termasuk tiket acara NEGoro <span className="ng-nw">A-ONE</span>.</li>
+            <li>Kedatangan dan check-in tamu pada 30 Desember, check-out pada 1 Januari.</li>
+          </ul>
+          {paket && <Link href={`/beli?k=${paket.id}`} className="btn r lg" style={{ marginTop: 22 }}>Pilih {paket.nama}</Link>}
+        </article>
+        <article className="ng-kartu">
+          <Menyusul />
+          <Tunggu isi={["Tipe kamar dan kapasitas tiap kamar", "Jam check-in dan check-out", "Isi paket selain tiket acara", "Ketentuan tambahan tamu"]} />
+        </article>
+      </div>
+    </section>
+  );
+}
+
+// Info pengunjung: lokasi (hanya nama kawasan yang sudah ada di situs), parkir dan shuttle, kebijakan anak.
+export function InfoPengunjung() {
+  const kartu: [string, React.ReactNode, string[]][] = [
+    ["Lokasi", <>A-One Trawas, Mojokerto, Jawa Timur</>, ["Alamat lengkap dan titik Google Maps", "Rute dan perkiraan waktu tempuh"]],
+    ["Parkir dan shuttle", <>Informasi kendaraan dan parkir</>, ["Lokasi dan tarif parkir", "Informasi shuttle dan jam operasinya"]],
+    ["Anak dan usia", <>Acara untuk keluarga, teman, dan pasangan</>, ["Batas usia anak yang perlu tiket", "Aturan pendampingan anak"]],
+  ];
+  return (
+    <section className="ng-sec" id="info">
+      <div className="ng-pil">
+        <Kepala judul="Info Pengunjung" sub="Lokasi, parkir, dan keluarga" />
+        <div className="ng-info">
+          {kartu.map(([j, f, isi]) => (
+            <article key={j}>
+              <h3>{j}</h3>
+              <p className="fakta">{f}</p>
+              <Tunggu isi={isi} />
+              <Menyusul />
+            </article>
+          ))}
+        </div>
+        <p className="ng-catat">Sambil menunggu, tanyakan hal lain ke panitia lewat WhatsApp {WA_TAMPIL}.</p>
+      </div>
+    </section>
+  );
+}

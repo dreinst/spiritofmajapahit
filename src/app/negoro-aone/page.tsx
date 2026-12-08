@@ -6,7 +6,7 @@ import { MIN_ZONA } from "@/lib/negoro";
 import { waNegoro } from "@/lib/negoro-kontak";
 import { getSettings, pilihanAcara, terpakai } from "@/lib/settings";
 import HitungMundur from "@/components/negoro/HitungMundur";
-import { AturanGelang, AturanPengunjung, FaqKelompok, Kepala, Matahari, bacaOpsi, hariPertama } from "@/components/negoro/OpsiIsi";
+import { AturanGelang, AturanPengunjung, FaqKelompok, InfoPengunjung, Kepala, Matahari, PaketMenginap, PetaLayanan, Rundown, bacaOpsi, hariPertama } from "@/components/negoro/OpsiIsi";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -86,6 +86,8 @@ export default async function NegoroAone({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
+      {opsi === "b" && <Rundown kegiatan={JADWAL[1][2]} />}
+
       <section className="ng-sec" id="distrik">
         <div className="ng-pil">
           <Kepala judul="Distrik" sub="Satu kawasan, banyak pengalaman" />
@@ -101,6 +103,8 @@ export default async function NegoroAone({ searchParams }: { searchParams: Promi
           <p className="ng-catat">Nama dan program distrik masih bisa menyesuaikan kondisi area dan kesiapan operasional.</p>
         </div>
       </section>
+
+      {opsi === "b" && <PetaLayanan zona={zona} />}
 
       <section className="ng-sec" id="bintang">
         <div className="ng-pil">
@@ -138,6 +142,8 @@ export default async function NegoroAone({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
+      {opsi === "b" && <PaketMenginap paket={tiket.find((t) => t.id === "negoro-package")} />}
+
       <section className="ng-sec" id="gelang">
         <div className="ng-pil">
           <Kepala judul="Gelang dan Stiker" sub={`Kumpulkan minimal ${MIN_ZONA} stiker untuk lucky draw`} />
@@ -152,6 +158,8 @@ export default async function NegoroAone({ searchParams }: { searchParams: Promi
           {opsi ? <AturanGelang /> : <p className="ng-catat">Jaga gelang sampai acara selesai. Gelang yang hilang tidak bisa diganti.</p>}
         </div>
       </section>
+
+      {opsi === "b" && <InfoPengunjung />}
 
       {opsi && <AturanPengunjung />}
 

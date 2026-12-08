@@ -327,5 +327,56 @@ html:has(.ng),html:has(.ng) body{background:#F9FAFC}
 @media (max-width:520px){
   .ng-hitung-kotak{gap:8px}
   .ng-hitung-kotak div{border-radius:14px;padding:9px 2px 8px}
-  .ng-hitung-kotak .eb{font-size:10px;letter-spacing:.08em}
+  .ng-hitung-kotak .eb{font-size:9.5px;letter-spacing:.03em}
+}
+/* ----- Opsi B: bagian dengan data menyusul ----- */
+.ng-tunggu{margin-top:12px;padding:0}
+.ng-tunggu li{list-style:none;position:relative;padding-left:26px;line-height:1.5;font-size:15px!important}
+.ng-tunggu li+li{margin-top:8px}
+.ng-tunggu li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--ng-ku);box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-pasti{margin-top:14px;padding:0}
+.ng-pasti li{list-style:none;position:relative;padding-left:36px}
+.ng-pasti li+li{margin-top:10px}
+.ng-pasti li::before{content:"✓";position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ng-to);color:var(--ng-hitam);font-weight:800;font-size:14px;box-shadow:0 0 0 2px var(--ng-hitam)}
+/* Rundown: baris kegiatan dengan pita jam di kiri. */
+.ng-rundown{max-width:860px;margin:28px auto 0}
+.ng-rundown ol{padding:0}
+.ng-rundown li{list-style:none;display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:2px solid var(--line)}
+.ng-rundown li>span{justify-self:start}
+.ng-rundown li b{font-family:"NG Serif",serif;font-weight:900;font-size:clamp(16px,1.5vw,19px);line-height:1.3}
+.ng-rundown li.puncak b{color:var(--ng-un)}
+.ng-jam{display:inline-flex;align-items:center;border-radius:999px;padding:6px 16px;background:var(--ng-ku);color:var(--ng-hitam);box-shadow:0 0 0 2px var(--ng-hitam),3px 3px 0 var(--ng-un);font-family:"NG Serif",serif;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+.ng-rundown-catat{margin-top:16px;font-size:14.5px!important;color:var(--muted);text-align:center}
+/* Peta area: panel tunggu bermotif bunga di kiri, kartu titik layanan di kanan. */
+.ng-peta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin-top:26px}
+.ng-peta-tunggu{display:grid;place-items:center;min-height:320px;padding:28px 20px;border-radius:26px;background-color:var(--ng-krem);background-image:url("/negoro/img/bunga-pola.png");background-size:280px auto;box-shadow:0 0 0 2px var(--ng-hitam),5px 5px 0 var(--ng-un)}
+.ng-peta-tunggu>div{max-width:340px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 24px;text-align:center;box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-peta-tunggu img{width:64px;height:auto;margin:0 auto}
+.ng-peta-tunggu h3{margin-top:10px;font-family:"NG Script",cursive;font-weight:400;font-size:clamp(26px,2.6vw,32px);line-height:1.1;color:var(--ng-or)}
+.ng-peta-tunggu p{margin-top:8px;font-size:14.5px!important;color:var(--muted)}
+.ng-layanan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ng-layanan article{display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--ink);border-radius:22px;padding:18px 18px 16px;box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-layanan article.lebar{grid-column:1/-1}
+.ng-layanan h3{font-family:"NG Serif",serif;font-weight:900;font-size:17px;line-height:1.25}
+.ng-layanan p{font-size:14px!important;color:var(--muted)}
+.ng-layanan .ng-menyusul{align-self:flex-start;margin-top:auto}
+.ng-layanan .ng-zona{justify-content:flex-start;margin-top:6px}
+.ng-layanan .ng-zona span{padding:6px 12px;font-size:13.5px}
+/* Info pengunjung: tiga kartu putih seperti kartu distrik. */
+.ng-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ng-info article{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:26px;padding:22px;box-shadow:0 0 0 2px var(--ng-hitam)}
+.ng-info h3{font-family:"NG Script",cursive;font-weight:400;font-size:clamp(28px,2.6vw,32px);line-height:1.1;color:var(--ng-or)}
+.ng-info .fakta{margin-top:8px;font-family:"NG Serif",serif;font-weight:900;font-size:17px!important;line-height:1.3}
+.ng-info .ng-tunggu{margin-bottom:16px}
+.ng-info .ng-menyusul{align-self:flex-start;margin-top:auto}
+@media (max-width:1100px){
+  .ng-peta{grid-template-columns:minmax(0,1fr)}
+  .ng-peta-tunggu{min-height:0}
+  .ng-info{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .ng-rundown li{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:520px){
+  .ng-layanan{grid-template-columns:minmax(0,1fr)}
 }
