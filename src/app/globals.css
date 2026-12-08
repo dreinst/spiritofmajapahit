@@ -202,6 +202,46 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--bata)}
 .segd{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin:6px 18px}
 .segd button{flex:1;padding:9px 0;border-radius:999px;font-size:13px;font-weight:600;color:#CDBFAF}
 .segd button.on{background:#fff;color:var(--ink)}
+/* Layar stasiun Negoro Aone (penukaran, gate, lucky draw): satu kolom, nyaman di HP 390 px */
+.st .st-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 18px 8px}
+.st .st-head .disp{font-size:20px;display:block}.st .st-head .mono{font-size:11px;color:#A9AAB2;margin-top:2px}
+.st-pill{background:rgba(255,255,255,.1);color:#fff}
+.st .st-vf{height:240px}
+.st-vf-ket{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font-size:13px;color:#fff;z-index:2;text-shadow:0 1px 4px #000}
+.st-manual{display:flex;gap:8px;margin:0 18px 14px}
+.st-manual .input{background:#241A16;color:#fff;box-shadow:0 0 0 1px #3A2C26;min-width:0;flex:1}
+.st-manual .btn{height:50px}
+.st-hasil{margin:0 18px 14px;border-radius:22px;padding:18px 20px;color:#fff;word-break:break-word}
+.st-hasil b{display:block;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.st-hasil p{margin-top:6px;font-size:15px;line-height:1.4}
+.st-hasil.besar{padding:26px 22px}.st-hasil.besar b{font-size:34px}
+.st-hasil .st-nama{font-size:22px;font-weight:700;margin-top:10px}
+.st-hasil.ok{background:#1E8A43}.st-hasil.warn{background:#E0A300;color:#1C1310}.st-hasil.bad{background:#C62D28}
+.st-kartu{margin:0 18px 14px;background:#fff;color:var(--ink);border-radius:24px;padding:20px}
+.st-kartu .st-nama{font-size:24px;font-weight:700;margin-top:8px;line-height:1.15;word-break:break-word}
+.st-tag{display:inline-block;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;line-height:1.3;text-align:right}
+.st-tag.ok{background:#DDF3E3;color:#17692F}.st-tag.warn{background:#FBEBC0;color:#7A5300}.st-tag.bad{background:#FADAD8;color:#A3221E}.st-tag.g{background:#EEE7DD;color:#5B4E45}
+.st-warn{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px}.st-warn.bad{background:#FADAD8;color:#A3221E}
+.st-tiket{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.st-tiket label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:16px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.st-tiket label.on{box-shadow:0 0 0 2px var(--bata);background:#FFF6EE}
+.st-tiket label.mati{cursor:default;opacity:.8}
+.st-tiket input{width:20px;height:20px;accent-color:var(--bata)}
+.st-tiket b{display:block;word-break:break-word}.st-tiket small{display:block;color:var(--muted);font-size:12px}
+.st-addon{padding:8px 0;border-bottom:1px dashed var(--line);gap:10px;align-items:center;font-size:14px}
+.st-konfirmasi{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.st-konfirmasi p{margin-top:4px;word-break:break-word}
+.st-status{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px}.st-status .st-tag{text-align:left}
+.st-zona{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.st-zona label{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px;border-radius:16px;box-shadow:0 0 0 1px var(--line);font-weight:700;font-size:16px;cursor:pointer}
+.st-zona label.on{box-shadow:0 0 0 2px #1E8A43;background:#EAF7EE}
+.st-zona input{width:24px;height:24px;accent-color:#1E8A43}
+.st-pilihan{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.st-sesi{text-align:center;font-size:12px;color:#A9AAB2;margin:14px 18px 0}
+.lnk-u{text-decoration:underline;color:#fff;font-size:12px}
+.st-menu{display:flex;flex-direction:column;gap:12px;margin:14px 18px}
+.st-menu a{display:block;background:#fff;color:var(--ink);border-radius:22px;padding:20px}
+.st-menu a b{display:block;font-size:22px}.st-menu a span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 
 /* ===== error ===== */
 .errpage{min-height:78vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;padding:60px var(--pad);max-width:1240px;margin:0 auto}
@@ -694,3 +734,9 @@ html:has(.lux),html:has(.lux) body{background:#F2EAE3}
 }
 @media (max-width:480px){.lux .steps,.lux .steps[style]{grid-template-columns:minmax(0,1fr)!important}.ao-merch{grid-template-columns:minmax(0,1fr)}.ao-item:nth-child(even){padding-left:0;border-left:0}.ao-item+.ao-item{border-top:1px solid rgba(163,58,44,.14)}}
 @media print{html:has(.lux),html:has(.lux) body{background:#fff}.lux{--bg:#fff;--surface:#fff;--surface2:#fff;--ink:#111;--muted:#555;--line:#ccc;--line2:#bbb;--gold:#8A6A2C;--gold2:#6E5420;background:#fff;color:#111}.lux .ticket{box-shadow:0 0 0 1px #ccc}.lux .ticket .stub{background:#fff;color:#111}.ket.pojok{display:none}}
+
+/* Undian lucky draw Negoro Aone: pemenang tampil besar */
+.undi-menang{margin-top:18px;border-radius:24px;padding:clamp(22px,4vw,44px);background:#1E8A43;color:#fff;text-align:center}
+.undi-menang .eb{color:#DDF3E3}
+.undi-menang .nama{font-family:var(--f-head),sans-serif;text-transform:uppercase;font-size:clamp(40px,7vw,96px);line-height:.95;margin:12px 0;word-break:break-word}
+.undi-menang .mono{font-size:15px;word-break:break-word}

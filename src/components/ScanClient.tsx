@@ -75,7 +75,7 @@ export default function ScanClient({ crew, back }: { crew: string; back: boolean
           <span style={{ color: "var(--prada)" }}><Surya size={34} /></span>
           <div><b className="disp" style={{ fontSize: 18 }}>Scan crew</b><p className="mono" style={{ fontSize: 10, color: "#A9AAB2" }}>{crew} · {cam === "on" ? "kamera aktif" : "kamera mati"}</p></div>
         </div>
-        {back ? <Link href="/mjpadmin" className="pill" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }}>Dashboard</Link> : <form action="/mjpadmin/keluar" method="post"><button className="pill" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }}>Keluar</button></form>}
+        {back ? <Link href="/mjpadmin" className="pill" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }}>Dashboard</Link> : <div className="row" style={{ gap: 6, flexWrap: "nowrap" }}><Link href="/mjpadmin/stasiun" className="pill" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }}>Stasiun</Link><form action="/mjpadmin/keluar" method="post"><button className="pill" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }}>Keluar</button></form></div>}
       </div>
       <div className="segd" role="tablist">{(Object.keys(LABEL) as CP[]).map((k) => <button key={k} role="tab" aria-selected={cp === k} className={cp === k ? "on" : ""} onClick={() => setCp(k)}>{LABEL[k]}</button>)}</div>
       <div className="vf">
