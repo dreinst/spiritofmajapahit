@@ -4,15 +4,11 @@ import { MIN_ZONA } from "@/lib/negoro";
 import { waNegoro } from "@/lib/negoro-kontak";
 import { EMAIL, WA_TAMPIL } from "@/lib/kontak";
 
-// Usulan isi baru situs Negoro (brief opsi isi, 8 Des 2026). Dipilih lewat query di beranda:
-//   ?opsi=a  aman tanpa data klien: hitung mundur, aturan gelang, aturan pengunjung, tanya jawab berkelompok.
-//   ?opsi=b  semua isi Opsi A ditambah rundown, peta dan titik layanan, paket menginap, info pengunjung
-//            dengan keadaan "segera diumumkan" sampai data dari A-One datang.
-// Tanpa query, beranda tampil seperti sebelumnya. Semua jawaban di sini hanya dari alur yang sudah berjalan di sistem
-// (src/lib/negoro.ts, src/lib/registration.ts). Jangan menambah fakta tentang A-One Trawas, harga, jam, atau hadiah.
-
-export type Opsi = "a" | "b";
-export const bacaOpsi = (v: string | string[] | undefined): Opsi | null => (v === "a" || v === "b" ? v : null);
+// Isi tambahan beranda Negoro (opsi B dari brief opsi isi, dipilih 9 Des 2026): hitung mundur, aturan gelang,
+// aturan pengunjung, tanya jawab berkelompok, rundown, peta dan titik layanan, paket menginap, info pengunjung.
+// Bagian yang datanya belum datang dari A-One tampil "segera diumumkan". Semua jawaban di sini hanya dari alur yang
+// sudah berjalan di sistem (src/lib/negoro.ts, src/lib/registration.ts). Jangan menambah fakta tentang A-One Trawas,
+// harga, jam, atau hadiah.
 
 const BULAN = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
 
