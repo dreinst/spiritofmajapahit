@@ -28,7 +28,7 @@ Tabel ukuran jersey di `src/lib/sizechart.ts` sementara memakai tabel vendor BMP
 
 - `PAYMENT_MODE=mock` dengan `SIMULASI=1`: mode uji, ada tombol simulasi bayar dan pita "Mode uji".
 - `PAYMENT_MODE=manual` dengan `QRIS_STATIC_PAYLOAD`: QRIS bernominal plus kode unik, bukti diunggah lalu dicek di `/mjpadmin/verifikasi`.
-- `PAYMENT_MODE=midtrans` dengan `MIDTRANS_SERVER_KEY` dan `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY`: Notification URL `https://majapahit.dpro.events/api/midtrans`.
+- `PAYMENT_MODE=midtrans` dengan `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, dan `MIDTRANS_IS_PRODUCTION=true`: akun Midtrans dipakai bersama dpro.events. Notifikasi tiap transaksi diarahkan ke `https://majapahit.dpro.events/api/midtrans` lewat header `X-Override-Notification`, jadi Notification URL di dashboard Midtrans tidak perlu diisi.
 
 Email terkirim lewat SMTP (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`). Tanpa SMTP, email hanya dicatat di log.
 

@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { SITES } from "@/lib/sites";
 
 const isProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
 
@@ -11,8 +12,13 @@ export const paymentMode = (): PayMode =>
 export const midtrans = {
   snapApi: isProduction ? "https://app.midtrans.com/snap/v1" : "https://app.sandbox.midtrans.com/snap/v1",
   snapJs: isProduction ? "https://app.midtrans.com/snap/snap.js" : "https://app.sandbox.midtrans.com/snap/snap.js",
-  clientKey: process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY ?? "",
+  // Dibaca saat runtime dari env server, jadi kunci bisa diganti di Coolify tanpa build ulang.
+  clientKey: process.env.MIDTRANS_CLIENT_KEY || process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || "",
 };
+
+// Akun Midtrans dipakai bersama dpro.events dan situs lain, jadi notifikasi tiap transaksi diarahkan sendiri
+// ke situs ini lewat header, tanpa bergantung pada Notification URL di dashboard.
+const NOTIFY_URL = `https://${SITES.payung.host}/api/midtrans`;
 
 const authHeader = () => "Basic " + Buffer.from(`${process.env.MIDTRANS_SERVER_KEY ?? ""}:`).toString("base64");
 
@@ -20,12 +26,12 @@ export async function createSnapToken(o: { code: string; total: number; name: st
   const minutes = Math.max(1, Math.floor((o.expiresAt.getTime() - Date.now()) / 60_000));
   const res = await fetch(`${midtrans.snapApi}/transactions`, {
     method: "POST",
-    headers: { Authorization: authHeader(), "Content-Type": "application/json", Accept: "application/json" },
+    headers: { Authorization: authHeader(), "Content-Type": "application/json", Accept: "application/json", "X-Override-Notification": NOTIFY_URL },
     body: JSON.stringify({
       transaction_details: { order_id: o.code, gross_amount: o.total },
       item_details: [{ id: "majapahit", price: o.total, quantity: 1, name: o.label.slice(0, 50) }],
       customer_details: { first_name: o.name.slice(0, 50), email: o.email, phone: o.phone },
-      enabled_payments: ["other_qris", "bca_va", "bni_va", "bri_va", "echannel", "permata_va", "gopay", "shopeepay"],
+      enabled_payments: ["other_qris", "bca_va", "bni_va", "bri_va", "echannel", "permata_va", "cimb_va", "gopay", "shopeepay"],
       expiry: { unit: "minute", duration: minutes },
       callbacks: { finish: o.finishUrl },
     }),
