@@ -31,7 +31,8 @@ export async function createSnapToken(o: { code: string; total: number; name: st
       transaction_details: { order_id: o.code, gross_amount: o.total },
       item_details: [{ id: "majapahit", price: o.total, quantity: 1, name: o.label.slice(0, 50) }],
       customer_details: { first_name: o.name.slice(0, 50), email: o.email, phone: o.phone },
-      enabled_payments: ["other_qris", "bca_va", "bni_va", "bri_va", "echannel", "permata_va", "cimb_va", "gopay", "shopeepay"],
+      // Semua metode kecuali kartu kredit. Metode yang belum aktif di akun Midtrans tidak ikut tampil.
+      enabled_payments: ["other_qris", "gopay", "shopeepay", "bca_va", "bni_va", "bri_va", "echannel", "permata_va", "cimb_va", "other_va", "indomaret", "alfamart", "akulaku"],
       expiry: { unit: "minute", duration: minutes },
       callbacks: { finish: o.finishUrl },
     }),
